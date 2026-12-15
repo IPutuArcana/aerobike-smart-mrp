@@ -1,0 +1,124 @@
+=== 1. Seed Odoo with 36 months of Aerobike history ===
+Seeded 11 products with 36 months of history (seed 42).
+
+=== 2. Monthly planning run: forecast, capacity, SS/ROP, netting, agent drafts ===
+INFO prophet: n_changepoints greater than number of observations. Using 23.
+
+Planning run AEROBIKE-PLAN-20261201-529f84  status=DONE
+Forecast AB-CITY 2026-12: 216 units by seasonal_naive (test MAPE: prophet 13.6%, naive 21.2%, moving_average_3 22.7%, seasonal_naive 12.1%; sigma 41.32)
+Forecast AB-TRAIL 2026-12: 116 units by seasonal_naive (test MAPE: prophet 11.9%, naive 13.2%, moving_average_3 13.4%, seasonal_naive 9.9%; sigma 18)
+item           kind  D_next    L_days  sd_L  SS       ROP       available  order  severity  params        
+----------------------------------------------------------------------------------------------------------
+AB-CITY        make  216.0     5.0     1.0   30.3     66.3      30.0       253.0  Critical  PENDING_REVIEW
+AB-TRAIL       make  116.0     6.0     1.0   14.7     37.9      45.0       0.0    OK        APPLIED       
+BAT-PACK-36V   make  332.0     3.0     1.0   29.8     63.0      25.0       370.0  Critical  APPLIED       
+BMS-10S        buy   332.0     13.1    2.4   65.7     210.4     420.0      0.0    OK        APPLIED       
+CTRL-36V       buy   332.0     14.0    2.5   67.7     222.6     150.0      405.0  Critical  APPLIED       
+FRM-CITY       buy   216.0     10.1    1.5   43.4     116.0     140.0      0.0    OK        APPLIED       
+FRM-TRAIL      buy   116.0     10.1    1.6   19.9     58.9      70.0       0.0    OK        APPLIED       
+LI-CELL-21700  buy   13,280.0  34.8    6.5   5,734.3  21,152.4  21,600.0   0.0    OK        PENDING_REVIEW
+MOT-HUB-250    buy   216.0     22.1    4.0   75.6     234.6     260.0      0.0    OK        PENDING_REVIEW
+MOT-MID-500    buy   116.0     20.1    2.6   29.5     107.4     60.0       164.0  Critical  APPLIED       
+WHL-SET        buy   332.0     7.3     1.2   43.1     124.2     85.0       372.0  Warning   APPLIED       
+Assembly line: 332 bikes planned vs capacity 360 (92%)
+
+Gemini agent: status=DONE steps=10 missing=[]
+  list_requirements({}) -> {'ok': True}
+  get_bom({"reason": "Checking BOM components for AB-CITY", "product_code": "AB-CITY"}) -> {'ok': True}
+  get_bom({"product_code": "AB-TRAIL", "reason": "Checking BOM components for AB-TRAIL"}) -> {'ok': True}
+  get_bom({"product_code": "BAT-PACK-36V", "reason": "Checking BOM components for BAT-PACK-36V"}) -> {'ok': True}
+  create_draft_work_order({"reason": "Net requirement of 253 units for AB-CITY", "product_code": "AB-CITY"}) -> {'ok': True, 'created': 'mrp.production', 'id': 1, 'qty': 253.0}
+  create_draft_work_order({"reason": "Net requirement of 370 units for BAT-PACK-36V", "product_code": "BAT-PACK-36V"}) -> {'ok': True, 'created': 'mrp.production', 'id': 2, 'qty': 370.0}
+  create_draft_purchase_request({"product_code": "CTRL-36V", "reason": "Net requirement of 405 units for CTRL-36V"}) -> {'ok': True, 'created': 'purchase.order', 'id': 289, 'qty': 405.0}
+  create_draft_purchase_request({"reason": "Net requirement of 164 units for MOT-MID-500", "product_code": "MOT-MID-500"}) -> {'ok': True, 'created': 'purchase.order', 'id': 290, 'qty': 164.0}
+  create_draft_purchase_request({"product_code": "WHL-SET", "reason": "Net requirement of 372 units for WHL-SET"}) -> {'ok': True, 'created': 'purchase.order', 'id': 291, 'qty': 372.0}
+  finish({"summary": "Successfully reviewed all requirements and BOM levels for planning run AEROBIKE-PLAN-20261201-529f84. Created draft work orders for AB-CITY (253 units) and BAT-PACK-36V (370 units), and draft purchase requests for CTRL-36V (405 units), MOT-MID-500 (164 units), and WHL-SET (372 units). Items with zero net requirements (AB-TRAIL, FRM-CITY, FRM-TRAIL, MOT-HUB-250, BMS-10S, LI-CELL-21700) were skipped. No exceptions were flagged."}) -> {'ok': True}
+Summary: Successfully reviewed all requirements and BOM levels for planning run AEROBIKE-PLAN-20261201-529f84. Created draft work orders for AB-CITY (253 units) and BAT-PACK-36V (370 units), and draft purchase requests for CTRL-36V (405 units), MOT-MID-500 (164 units), and WHL-SET (372 units). Items with zero net requirements (AB-TRAIL, FRM-CITY, FRM-TRAIL, MOT-HUB-250, BMS-10S, LI-CELL-21700) were skipped. No exceptions were flagged.
+
+=== 3. Sales -> Production: a dealer places a very large order ===
+Sales entered order 289: Taipei Cycle Hub buys 120 x AB-TRAIL (confirmed).
+  [Sales] SO-289 Taipei Cycle Hub: CASE_OPENED cases=[8]
+    120 x AB-TRAIL = 103% of forecast; line load 452/360; short parts ['BAT-PACK-36V', 'CTRL-36V', 'FRM-TRAIL', 'LI-CELL-21700', 'MOT-MID-500', 'WHL-SET']
+Detected 0 supplier change event(s).
+  tsai.sales approve case 8 -> refused: tsai.sales (sales_manager) may not decide DEMAND_SPIKE cases
+  wang.planner approve case 8 -> APPROVED
+
+=== 4. Procurement: supplier delay notice (Week 10 exception) ===
+Buyer entered supplier notice: PO line 281 (12600 x LI-CELL-21700) now arrives 2027-01-15; supplier lead time 30 -> 40 days.
+Detected 1 supplier change event(s).
+  POL-281@2027-01-15 09:00:00: CASE_OPENED case=9
+    available 9000 vs required 23441 -> shortage 14441 (Critical); excluded late incoming 12600
+  Production impact: parents ['AB-CITY', 'AB-TRAIL', 'BAT-PACK-36V'], open work orders [('AB-CITY', 253.0), ('BAT-PACK-36V', 370.0)]
+
+AI note (advice only):
+Supplier line 281 for product LI-CELL-21700 changed delivery from 2026-12-03 09:00:00 to 2027-01-15 09:00:00.
+This creates a shortage of 14440.97 units because required demand is 23440.97 against 9000.0 available stock.
+This shortage impacts open work orders including product AB-CITY with qty 253.0 and product BAT-PACK-36V with qty 370.0.
+Sources: planning run AEROBIKE-PLAN-20261201-529f84, PO lines [281], stock read at 2026-12-08T15:51:43.226857Z.
+  replay of the same event: DUPLICATE_IGNORED
+  lin.buyer approve case 9 -> refused: lin.buyer (purchase_user) may not decide SUPPLIER_SHORTAGE cases
+  chen.manager approve case 9 -> APPROVED
+
+=== 5. Procurement -> Finance: second key for the budget ===
+  execute: {'outcome': 'WAITING_FINANCE', 'budget_case': 10, 'over_by': 577090.0}
+  chen.manager approve case 10 -> refused: chen.manager (procurement_manager) may not decide BUDGET_OVERRUN cases
+  huang.finance approve case 10 -> APPROVED
+  execute again: {'outcome': 'RECORDED', 'purchase_order': 292, 'qty': 14442.0, 'value': 1371990.0, 'storage_case': 11}
+  -> Warehouse told: storage case 11 (cell room limit)
+  lee.warehouse approve case 11 -> APPROVED
+
+=== 6. Warehouse: short delivery, Procurement re-check ===
+Procurement confirmed PO 291; warehouse received 297 of 372 x WHL-SET.
+  [Warehouse] RCV-596 WHL-SET: CASE_OPENED case=12 received 297/372; procurement re-check shortage 0 (supply case None)
+Detected 0 supplier change event(s).
+  lee.warehouse approve case 12 -> APPROVED
+
+=== 7. Finance: 3-way match on the supplier bill ===
+Supplier bill 1 entered (draft): 372 x WHL-SET at 2299 (PO price 2200).
+  [Finance] BILL-1: CASE_OPENED case=13
+    WHL-SET: billed 372 but received 297; price 2299 vs PO 2200 (+4.5%)
+Detected 0 supplier change event(s).
+  huang.finance reject case 13 -> REJECTED
+
+=== 8. KPIs per division ===
+  Sales        forecast_next_month={'AB-CITY': 216.0, 'AB-TRAIL': 116.0}; confirmed_this_month={'AB-TRAIL': 120.0}; awaiting_decision=0
+  Production   planned_bikes=332.0; line_capacity=360.0; utilization=92%; open_work_orders=2; open_work_order_qty=623.0; awaiting_decision=3
+  Warehouse    storage_used={'LI-CELL-21700': '9,000 / 30,000'}; receipts_this_month=1; awaiting_decision=0
+  Procurement  open_draft_rfqs=3; awaiting_decision=4
+  Finance      inventory_value_twd=6671400.0; committed_spend_twd=4077090.0; budget_twd=3500000; budget_used=116%; awaiting_decision=0
+
+=== 9. Cases ===
+id  kind               product_code   severity  status            shortage_qty  decided_by     version
+------------------------------------------------------------------------------------------------------
+1   PARAM_JUMP         AB-CITY        Info      READY_FOR_REVIEW  0.0                          1      
+2   PLANNED_SHORTAGE   AB-CITY        Critical  READY_FOR_REVIEW  36.3                         1      
+3   PLANNED_SHORTAGE   BAT-PACK-36V   Critical  READY_FOR_REVIEW  38.0                         1      
+4   PLANNED_SHORTAGE   CTRL-36V       Critical  READY_FOR_REVIEW  72.6                         1      
+5   PARAM_JUMP         LI-CELL-21700  Info      READY_FOR_REVIEW  0.0                          1      
+6   PARAM_JUMP         MOT-HUB-250    Info      READY_FOR_REVIEW  0.0                          1      
+7   PLANNED_SHORTAGE   MOT-MID-500    Critical  READY_FOR_REVIEW  47.4                         1      
+8   DEMAND_SPIKE       AB-TRAIL       Critical  APPROVED          120.0         wang.planner   2      
+9   SUPPLIER_SHORTAGE  LI-CELL-21700  Critical  RECORDED          14,441.0      chen.manager   3      
+10  BUDGET_OVERRUN     LI-CELL-21700  Warning   RECORDED          0.0           huang.finance  3      
+11  STORAGE_LIMIT      LI-CELL-21700  Warning   APPROVED          6,042.0       lee.warehouse  2      
+12  SHORT_RECEIPT      WHL-SET        Warning   APPROVED          75.0          lee.warehouse  2      
+13  MATCH_EXCEPTION    WHL-SET        Warning   REJECTED          75.0          huang.finance  2      
+
+Audit log entries by event:
+event                    n 
+---------------------------
+AGENT_SUMMARY            1 
+AI_NOTE_ADDED            1 
+CAPACITY_CHECK           1 
+CASE_OPENED              13
+DUPLICATE_EVENT_IGNORED  1 
+EVENT_RECEIVED           4 
+ODOO_DRAFT_CREATED       6 
+ODOO_ORDERPOINT_SET      8 
+PLAN_RUN_DONE            1 
+QUALITY_REPORT           1 
+STATUS_APPROVED          5 
+STATUS_RECORDED          2 
+STATUS_REJECTED          1 
+TOOL_CALL                10
+UNAUTHORIZED_ATTEMPT     3 

@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2640" height="1410" viewBox="0 0 2640 1410" font-family="Segoe UI, Arial, sans-serif"><defs><marker id="seq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1E293B"/></marker><marker id="msg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="white" stroke="#1E293B"/></marker><marker id="msgStart" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7"><circle cx="5" cy="5" r="4" fill="white" stroke="#1E293B"/></marker></defs><rect width="2640" height="1410" fill="white"/><text x="40" y="48" font-size="28" font-weight="bold" fill="#1F3A5F">To-be workflow: AI-assisted dynamic planning across five divisions (Aerobike)</text><text x="40" y="78" font-size="15" fill="#475569">BPMN 2.0. The system plans and drafts; people in each division approve; Odoo enforces who may do what. Timers show the planned schedule; in the prototype plan and events are started by command.</text><rect x="40" y="100" width="2560" height="110" fill="white" stroke="#1E293B" stroke-width="1.8"/><rect x="40" y="100" width="40" height="110" fill="#1F3A5F"/>
+<text x="60" y="159.9" font-size="14" text-anchor="middle" font-weight="bold" fill="white" transform="rotate(-90 60 155.0)">Supplier</text>
+<rect x="40" y="240" width="2560" height="860" fill="white" stroke="#1E293B" stroke-width="1.8"/><rect x="40" y="240" width="40" height="860" fill="#1F3A5F"/>
+<text x="60" y="674.9" font-size="14" text-anchor="middle" font-weight="bold" fill="white" transform="rotate(-90 60 670.0)">Aerobike plant (Odoo 17 + planning system)</text>
+<rect x="120" y="240" width="2480" height="110" fill="white" stroke="#94A3B8"/><rect x="80" y="240" width="40" height="110" fill="#DCE6F2" stroke="#94A3B8"/>
+<text x="100" y="299.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F3A5F" transform="rotate(-90 100 295.0)">Sales</text>
+<rect x="120" y="350" width="2480" height="250" fill="#EEF4FB" stroke="#94A3B8"/><rect x="80" y="350" width="40" height="250" fill="#DCE6F2" stroke="#94A3B8"/>
+<text x="100" y="472.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F3A5F" transform="rotate(-90 100 475.0)">Planning system</text>
+<text x="100" y="486.4" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F3A5F" transform="rotate(-90 100 475.0)">(bot + AI agent)</text>
+<rect x="120" y="600" width="2480" height="110" fill="white" stroke="#94A3B8"/><rect x="80" y="600" width="40" height="110" fill="#DCE6F2" stroke="#94A3B8"/>
+<text x="100" y="652.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F3A5F" transform="rotate(-90 100 655.0)">Production</text>
+<text x="100" y="666.4" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F3A5F" transform="rotate(-90 100 655.0)">planner</text>
+<rect x="120" y="710" width="2480" height="130" fill="white" stroke="#94A3B8"/><rect x="80" y="710" width="40" height="130" fill="#DCE6F2" stroke="#94A3B8"/>
+<text x="100" y="772.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F3A5F" transform="rotate(-90 100 775.0)">Procurement</text>
+<text x="100" y="786.4" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F3A5F" transform="rotate(-90 100 775.0)">(buyer, manager)</text>
+<rect x="120" y="840" width="2480" height="120" fill="white" stroke="#94A3B8"/><rect x="80" y="840" width="40" height="120" fill="#DCE6F2" stroke="#94A3B8"/>
+<text x="100" y="904.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F3A5F" transform="rotate(-90 100 900.0)">Warehouse</text>
+<rect x="120" y="960" width="2480" height="140" fill="white" stroke="#94A3B8"/><rect x="80" y="960" width="40" height="140" fill="#DCE6F2" stroke="#94A3B8"/>
+<text x="100" y="1034.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F3A5F" transform="rotate(-90 100 1030.0)">Finance</text>
+<circle cx="180" cy="295" r="16" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="180" y="330.9" font-size="11" text-anchor="middle" font-weight="normal" fill="#475569">Large order</text>
+<rect x="220" y="264.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="285.0" y="292.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Enter sales</text>
+<text x="285.0" y="306.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">order in Odoo</text>
+<polyline points="196,295 220,295" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<rect x="220" y="509.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="285.0" y="529.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Detect large order</text>
+<text x="285.0" y="544.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">(&gt; 25% of monthly</text>
+<text x="285.0" y="558.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">forecast), open case</text>
+<polyline points="285,326 285,509" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<rect x="220" y="624.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="285.0" y="644.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Approve</text>
+<text x="285.0" y="659.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">DEMAND_SPIKE,</text>
+<text x="285.0" y="673.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">adjust MO</text>
+<polyline points="285,571 285,624" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<circle cx="392" cy="655" r="15" fill="white" stroke="#1E293B" stroke-width="4"/>
+<polyline points="350,655 377,655" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<circle cx="440" cy="415" r="16" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<circle cx="440" cy="415" r="9" fill="white" stroke="#1E293B"/><polyline points="440,409 440,415 445,417" fill="none" stroke="#1E293B"/>
+<text x="440" y="450.9" font-size="11" text-anchor="middle" font-weight="normal" fill="#475569">1st of month</text>
+<rect x="480" y="384.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="545.0" y="412.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Check data</text>
+<text x="545.0" y="426.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">quality (6 checks)</text>
+<polyline points="456,415 480,415" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<polygon points="665,390 690,415 665,440 640,415" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<path d="M657,407 L673,423 M673,407 L657,423" stroke="#1E293B" stroke-width="3"/>
+<text x="665" y="384.9" font-size="11" text-anchor="middle" font-weight="normal" fill="#475569">Data OK?</text>
+<polyline points="610,415 640,415" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<rect x="600" y="624.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="665.0" y="644.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Fix data</text>
+<text x="665.0" y="659.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">(DATA_QUALITY</text>
+<text x="665.0" y="673.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">case), re-run</text>
+<polyline points="665,440 665,624" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<text x="673" y="463.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">no</text>
+<polyline points="600,655 545,655 545,446" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<rect x="720" y="384.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="785.0" y="404.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Forecast demand</text>
+<text x="785.0" y="419.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">(Prophet +</text>
+<text x="785.0" y="433.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">baselines)</text>
+<polyline points="690,415 720,415" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<text x="688" y="406.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">yes</text>
+<rect x="880" y="384.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="945.0" y="404.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Compute SS, ROP,</text>
+<text x="945.0" y="419.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">target; write</text>
+<text x="945.0" y="433.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">min / max to Odoo</text>
+<polyline points="850,415 880,415" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<circle cx="886" cy="379" r="12" fill="#2E7D32"/>
+<text x="886" y="383.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">1</text>
+<rect x="1040" y="384.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="1105.0" y="404.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">AI agent drafts</text>
+<text x="1105.0" y="419.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">MOs and RFQs</text>
+<text x="1105.0" y="433.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">(draft only)</text>
+<polyline points="1010,415 1040,415" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<circle cx="1046" cy="379" r="12" fill="#2E7D32"/>
+<text x="1046" y="383.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">2</text>
+<polygon points="1225,390 1250,415 1225,440 1200,415" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<path d="M1225,405 L1225,425 M1215,415 L1235,415" stroke="#1E293B" stroke-width="3"/>
+<polyline points="1170,415 1200,415" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<rect x="1160" y="624.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="1225.0" y="652.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Confirm draft</text>
+<text x="1225.0" y="666.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">work orders</text>
+<polyline points="1225,440 1225,624" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<circle cx="1330" cy="655" r="15" fill="white" stroke="#1E293B" stroke-width="4"/>
+<polyline points="1290,655 1315,655" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<rect x="1300" y="744.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="1365.0" y="772.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Review and send</text>
+<text x="1365.0" y="786.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">draft RFQs</text>
+<polyline points="1250,415 1365,415 1365,744" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<circle cx="1470" cy="775" r="15" fill="white" stroke="#1E293B" stroke-width="4"/>
+<polyline points="1430,775 1455,775" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<rect x="1500" y="124.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="1565.0" y="152.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Change delivery</text>
+<text x="1565.0" y="166.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">date</text>
+<circle cx="1565" cy="540" r="17" fill="white" stroke="#1E293B" stroke-width="1.5"/><circle cx="1565" cy="540" r="13" fill="white" stroke="#1E293B" stroke-width="1.5"/>
+<rect x="1557" y="534.5" width="16" height="11" fill="white" stroke="#1E293B"/><polyline points="1557,534.5 1565,541 1573,534.5" fill="none" stroke="#1E293B"/>
+<text x="1565" y="571.2" font-size="11" text-anchor="middle" font-weight="normal" fill="#475569">PO date change found</text>
+<text x="1565" y="584.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#475569">(next events check)</text>
+<polyline points="1565,186 1565,523" fill="none" stroke="#1E293B" stroke-width="1.4" stroke-dasharray="7,5" marker-start="url(#msgStart)" marker-end="url(#msg)"/>
+<circle cx="1595" cy="510" r="12" fill="#2E7D32"/>
+<text x="1595" y="514.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">3</text>
+<rect x="1610" y="509.0" width="140" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="1680.0" y="529.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Re-check shortage;</text>
+<text x="1680.0" y="544.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">AI explains,</text>
+<text x="1680.0" y="558.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">cites sources</text>
+<polyline points="1582,540 1610,540" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<polygon points="1800,515 1825,540 1800,565 1775,540" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<path d="M1792,532 L1808,548 M1808,532 L1792,548" stroke="#1E293B" stroke-width="3"/>
+<text x="1800" y="579.9" font-size="11" text-anchor="middle" font-weight="normal" fill="#475569">Shortage?</text>
+<polyline points="1750,540 1775,540" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<circle cx="1800" cy="415" r="15" fill="white" stroke="#1E293B" stroke-width="4"/>
+<text x="1824" y="412.2" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">Closed,</text>
+<text x="1824" y="425.4" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">no action</text>
+<polyline points="1800,515 1800,430" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<text x="1808" y="498.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">no</text>
+<rect x="1735" y="744.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="1800.0" y="764.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Manager approves</text>
+<text x="1800.0" y="779.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">case (Odoo login,</text>
+<text x="1800.0" y="793.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">role from Odoo)</text>
+<polyline points="1825,540 1845,540 1845,725 1800,725 1800,744" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<text x="1830" y="531.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">yes</text>
+<circle cx="1741" cy="739" r="12" fill="#2E7D32"/>
+<text x="1741" y="743.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">4</text>
+<polygon points="1925,750 1950,775 1925,800 1900,775" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<path d="M1917,767 L1933,783 M1933,767 L1917,783" stroke="#1E293B" stroke-width="3"/>
+<text x="1925" y="730.2" font-size="11" text-anchor="middle" font-weight="normal" fill="#475569">Over budget</text>
+<text x="1925" y="743.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#475569">limit?</text>
+<polyline points="1865,775 1900,775" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<rect x="1860" y="999.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="1925.0" y="1019.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Finance manager</text>
+<text x="1925.0" y="1034.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">approves budget</text>
+<text x="1925.0" y="1048.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">(second key)</text>
+<polyline points="1925,800 1925,999" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<text x="1933" y="823.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">yes</text>
+<rect x="1990" y="509.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="2055.0" y="529.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Create draft RFQ</text>
+<text x="2055.0" y="544.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">for the approved</text>
+<text x="2055.0" y="558.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">quantity</text>
+<polyline points="1950,775 2010,775 2010,571" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<text x="1956" y="768.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">no</text>
+<polyline points="1990,1030 2080,1030 2080,571" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<rect x="2150" y="744.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="2215.0" y="764.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Buyer confirms;</text>
+<text x="2215.0" y="779.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">PO waits</text>
+<text x="2215.0" y="793.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">'To Approve'</text>
+<polyline points="2120,540 2215,540 2215,744" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<rect x="2310" y="744.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="2375.0" y="764.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Manager approves</text>
+<text x="2375.0" y="779.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">PO in Odoo</text>
+<text x="2375.0" y="793.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">(two-step)</text>
+<polyline points="2280,775 2310,775" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<circle cx="2316" cy="739" r="12" fill="#2E7D32"/>
+<text x="2316" y="743.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">5</text>
+<rect x="2310" y="124.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="2375.0" y="152.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Ship goods</text>
+<text x="2375.0" y="166.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">and bill</text>
+<polyline points="2375,744 2375,186" fill="none" stroke="#1E293B" stroke-width="1.4" stroke-dasharray="7,5" marker-start="url(#msgStart)" marker-end="url(#msg)"/>
+<text x="2383" y="418.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">PO</text>
+<rect x="2470" y="869.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="2535.0" y="889.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Receive; short?</text>
+<text x="2535.0" y="904.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">SHORT_RECEIPT</text>
+<text x="2535.0" y="918.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">case</text>
+<polyline points="2440,155 2535,155 2535,869" fill="none" stroke="#1E293B" stroke-width="1.4" stroke-dasharray="7,5" marker-start="url(#msgStart)" marker-end="url(#msg)"/>
+<text x="2543" y="418.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">goods</text>
+<rect x="2470" y="999.0" width="130" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="2535.0" y="1019.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">3-way match;</text>
+<text x="2535.0" y="1034.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">mismatch holds</text>
+<text x="2535.0" y="1048.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">payment</text>
+<polyline points="2535,931 2535,999" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<circle cx="2476" cy="994" r="12" fill="#2E7D32"/>
+<text x="2476" y="998.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">6</text>
+<circle cx="2420" cy="1030" r="15" fill="white" stroke="#1E293B" stroke-width="4"/>
+<text x="2420" y="1065.8" font-size="11" text-anchor="middle" font-weight="normal" fill="#475569">Paid or held</text>
+<polyline points="2470,1030 2435,1030" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<path d="M140,1130.0 L140,1170.0 A85.0,8 0 0 0 310,1170.0 L310,1130.0" fill="white" stroke="#1E293B" stroke-width="1.5"/><ellipse cx="225.0" cy="1130.0" rx="85.0" ry="8" fill="white" stroke="#1E293B" stroke-width="1.5"/>
+<text x="225.0" y="1153.2" font-size="11" text-anchor="middle" font-weight="normal" fill="#1E293B">Odoo 17 (PostgreSQL)</text>
+<text x="225.0" y="1166.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#1E293B">sales, stock, POs, MOs</text>
+<path d="M340,1130.0 L340,1170.0 A85.0,8 0 0 0 510,1170.0 L510,1130.0" fill="white" stroke="#1E293B" stroke-width="1.5"/><ellipse cx="425.0" cy="1130.0" rx="85.0" ry="8" fill="white" stroke="#1E293B" stroke-width="1.5"/>
+<text x="425.0" y="1153.2" font-size="11" text-anchor="middle" font-weight="normal" fill="#1E293B">Audit log</text>
+<text x="425.0" y="1166.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#1E293B">(append-only)</text>
+<text x="540" y="1147.0" font-size="12" text-anchor="start" font-weight="normal" fill="#475569">Every step reads and writes Odoo through an allowlisted gateway;</text>
+<text x="540" y="1161.4" font-size="12" text-anchor="start" font-weight="normal" fill="#475569">every decision, refusal and AI call is written to the audit log.</text>
+<rect x="40" y="1200" width="2560" height="166" fill="white" stroke="#2E7D32" stroke-width="1.5" rx="6"/>
+<text x="54" y="1222.9" font-size="14" text-anchor="start" font-weight="bold" fill="#2E7D32">What changes (to-be); compare with the numbered pain points in the as-is diagram</text>
+<circle cx="66" cy="1244" r="12" fill="#2E7D32"/>
+<text x="66" y="1248.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">1</text>
+<text x="86" y="1248.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">Min / max recomputed every month from the forecast and real lead times (was: once a year by hand).</text>
+<circle cx="66" cy="1266" r="12" fill="#2E7D32"/>
+<text x="66" y="1270.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">2</text>
+<text x="86" y="1270.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">The AI agent prepares DRAFT work orders and RFQs through fixed tools; it never confirms, approves or pays.</text>
+<circle cx="66" cy="1288" r="12" fill="#2E7D32"/>
+<text x="66" y="1292.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">3</text>
+<text x="86" y="1292.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">A supplier date change is found at the next events check (planned every 15 min) and the shortage is re-checked with sources (was: e-mail days later).</text>
+<circle cx="66" cy="1310" r="12" fill="#2E7D32"/>
+<text x="66" y="1314.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">4</text>
+<text x="86" y="1314.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">Only the owning manager decides a case: Odoo login, role read from Odoo groups, IT admin and dual-role logins refused, every step logged.</text>
+<circle cx="66" cy="1332" r="12" fill="#2E7D32"/>
+<text x="66" y="1336.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">5</text>
+<text x="86" y="1336.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">Odoo two-step PO approval: a PO from the buyer or the bot waits for a Purchase Manager; Finance is a second key over budget.</text>
+<circle cx="66" cy="1354" r="12" fill="#2E7D32"/>
+<text x="66" y="1358.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">6</text>
+<text x="86" y="1358.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">Warehouse short receipts and Finance 3-way match open cases; purchasing staff cannot enter or pay bills (separation of duties).</text></svg>

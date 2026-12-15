@@ -1,0 +1,47 @@
+........................................................................ [ 50%]
+...........sss..............................sssssssssss................  [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                               Stmts   Miss  Cover
+------------------------------------------------------
+aerobike\__init__.py                   1      0   100%
+aerobike\agent\__init__.py             0      0   100%
+aerobike\agent\graph.py               90      5    94%
+aerobike\agent\llm.py                 32      8    75%
+aerobike\agent\tools.py              127      2    98%
+aerobike\catalog.py                   35      1    97%
+aerobike\cli.py                      360     50    86%
+aerobike\config.py                    44      1    98%
+aerobike\data\__init__.py              0      0   100%
+aerobike\data\generator.py            76      1    99%
+aerobike\data\loader.py              104     13    88%
+aerobike\divisions\__init__.py         7      1    86%
+aerobike\divisions\finance.py        107      2    98%
+aerobike\divisions\kpi.py             38      0   100%
+aerobike\divisions\production.py      48      0   100%
+aerobike\divisions\sales.py           68      3    96%
+aerobike\divisions\storage.py         25      2    92%
+aerobike\divisions\warehouse.py       51      4    92%
+aerobike\exceptions\__init__.py        0      0   100%
+aerobike\exceptions\cases.py          52      0   100%
+aerobike\exceptions\events.py        127      1    99%
+aerobike\exceptions\rules.py          30      1    97%
+aerobike\governance\__init__.py        0      0   100%
+aerobike\governance\quality.py        90      6    93%
+aerobike\governance\store.py          45      4    91%
+aerobike\odoo\__init__.py              8      1    88%
+aerobike\odoo\client.py               36     20    44%
+aerobike\odoo\gateway.py              51      1    98%
+aerobike\odoo\memory.py               94     11    88%
+aerobike\planning\__init__.py          0      0   100%
+aerobike\planning\bom.py              47      1    98%
+aerobike\planning\forecast.py         87      4    95%
+aerobike\planning\ingest.py          157      2    99%
+aerobike\planning\inventory.py        56      1    98%
+aerobike\planning\run.py             101      0   100%
+aerobike\security\__init__.py          0      0   100%
+aerobike\security\identity.py         48      0   100%
+aerobike\security\odoo_roles.py      178     22    88%
+------------------------------------------------------
+TOTAL                               2420    168    93%

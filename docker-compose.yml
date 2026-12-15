@@ -1,0 +1,73 @@
+# Aerobike Smart MRP: Odoo 17 + PostgreSQL 15 + Python planning backend.
+#
+#   docker compose up -d db odoo                 # ERP core
+#   docker compose run --rm odoo-init            # first time only: create DB + modules
+#   docker compose run --rm backend seed         # load 36 months of synthetic history
+#   docker compose run --rm backend demo         # full pipeline end to end
+#
+# Passwords come from .env (copy .env.example). Never commit .env.
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-odoo}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 5s
+      retries: 20
+
+  odoo:
+    image: odoo:17.0
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${PG_PASSWORD:-odoo}
+    command: ["odoo", "--db-filter=^${ODOO_DB:-aerobike}$$"]
+    volumes:
+      - odoo-data:/var/lib/odoo
+
+  odoo-init:
+    image: odoo:17.0
+    profiles: ["init"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${PG_PASSWORD:-odoo}
+    command: ["odoo", "-d", "${ODOO_DB:-aerobike}", "-i", "sale_management,purchase,mrp,stock",
+              "--without-demo=all", "--stop-after-init"]
+    volumes:
+      - odoo-data:/var/lib/odoo
+
+  backend:
+    build: .
+    profiles: ["backend"]
+    depends_on:
+      - odoo
+    environment:
+      AEROBIKE_BACKEND: odoo
+      ODOO_URL: http://odoo:8069
+      ODOO_DB: ${ODOO_DB:-aerobike}
+      ODOO_USER: ${ODOO_USER:-admin}
+      ODOO_PASSWORD: ${ODOO_PASSWORD:-admin}
+      AEROBIKE_STORE: /app/var/planning_store.sqlite
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    volumes:
+      - planning-store:/app/var     # named volume: writable by the non-root container user
+
+volumes:
+  pgdata:
+  odoo-data:
+  planning-store:

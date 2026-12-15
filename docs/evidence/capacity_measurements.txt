@@ -1,0 +1,135 @@
+Capacity measurements, real Odoo 17 in local Docker, 2026-12-15
+Host: Intel Core 5 210H, 12 logical CPUs, 15.6 GB RAM; Docker limit 12 CPUs, 7.6 GB.
+Client and server ran on the same laptop. All Odoo access read-only; planning used a throwaway in-memory store.
+
+== tools/capacity/measure.py (snapshot, forecast, full planning run, RPC bench, single-process Odoo :8069)
+{
+ "snapshot": {
+  "seconds": 0.58,
+  "rpc_calls": 13,
+  "by_call": {
+   "product.product.search_read": 1,
+   "mrp.bom.search_read": 1,
+   "mrp.bom.line.search_read": 1,
+   "product.supplierinfo.search_read": 1,
+   "sale.order.search_read": 1,
+   "sale.order.line.search_read": 1,
+   "stock.move.search_read": 2,
+   "purchase.order.search_read": 1,
+   "purchase.order.line.search_read": 1,
+   "stock.warehouse.search_read": 1,
+   "stock.quant.search_read": 1,
+   "stock.warehouse.orderpoint.search_read": 1
+  }
+ },
+ "forecast_2skus_baselines_only_s": 0.0,
+ "forecast_2skus_with_prophet_s": 2.54,
+ "plan_run_with_prophet": {
+  "seconds": 1.65,
+  "status": "DONE",
+  "rpc_calls": 14,
+  "rpc_seconds": 0.88,
+  "items": 11
+ },
+ "rpc_bench": [
+  {
+   "threads": 1,
+   "calls": 40,
+   "errors": 0,
+   "wall_s": 2.01,
+   "calls_per_s": 19.9,
+   "p50_ms": 28.4,
+   "p95_ms": 63.5
+  },
+  {
+   "threads": 5,
+   "calls": 200,
+   "errors": 0,
+   "wall_s": 5.35,
+   "calls_per_s": 37.4,
+   "p50_ms": 105.7,
+   "p95_ms": 161.4
+  },
+  {
+   "threads": 10,
+   "calls": 400,
+   "errors": 0,
+   "wall_s": 10.08,
+   "calls_per_s": 39.7,
+   "p50_ms": 208.2,
+   "p95_ms": 343.9
+  },
+  {
+   "threads": 20,
+   "calls": 800,
+   "errors": 0,
+   "wall_s": 19.4,
+   "calls_per_s": 41.2,
+   "p50_ms": 409.4,
+   "p95_ms": 629.8
+  }
+ ]
+}
+
+== tools/capacity/bench.py run A: :8069 = compose Odoo, single process (workers=0); :8070 = temporary Odoo, --workers=4 --max-cron-threads=0, same database
+== http://localhost:8069
+[{"threads": 1, "calls": 40, "errors": 0, "wall_s": 2.52, "calls_per_s": 15.9, "p50_ms": 45.8, "p95_ms": 80.2}, {"threads": 5, "calls": 200, "errors": 0, "wall_s": 5.52, "calls_per_s": 36.2, "p50_ms": 108.4, "p95_ms": 170.0}, {"threads": 10, "calls": 400, "errors": 0, "wall_s": 9.92, "calls_per_s": 40.3, "p50_ms": 201.6, "p95_ms": 330.3}, {"threads": 20, "calls": 800, "errors": 0, "wall_s": 21.19, "calls_per_s": 37.8, "p50_ms": 454.8, "p95_ms": 681.6}, {"threads": 40, "calls": 1120, "errors": 0, "wall_s": 27.61, "calls_per_s": 40.6, "p50_ms": 593.1, "p95_ms": 871.0}]
+== http://localhost:8070
+[{"threads": 1, "calls": 40, "errors": 0, "wall_s": 6.95, "calls_per_s": 5.8, "p50_ms": 44.8, "p95_ms": 1437.7}, {"threads": 5, "calls": 200, "errors": 0, "wall_s": 2.97, "calls_per_s": 67.4, "p50_ms": 44.6, "p95_ms": 63.1}, {"threads": 10, "calls": 400, "errors": 0, "wall_s": 4.24, "calls_per_s": 94.3, "p50_ms": 66.2, "p95_ms": 96.5}, {"threads": 20, "calls": 800, "errors": 0, "wall_s": 8.33, "calls_per_s": 96.1, "p50_ms": 127.8, "p95_ms": 158.0}, {"threads": 40, "calls": 1600, "errors": 0, "wall_s": 49.46, "calls_per_s": 32.4, "p50_ms": 1045.9, "p95_ms": 1818.4}]
+(run A at 40 threads on :8069: 1120 of 1600 calls; missing calls were sessions whose login failed, counted from run B on)
+
+== bench.py run B (login failures counted as errors)
+== http://localhost:8069
+[{"threads": 10, "calls": 400, "errors": 0, "wall_s": 13.92, "calls_per_s": 28.7, "p50_ms": 292.5, "p95_ms": 469.1}, {"threads": 20, "calls": 800, "errors": 0, "wall_s": 28.55, "calls_per_s": 28.0, "p50_ms": 648.5, "p95_ms": 927.3}, {"threads": 40, "calls": 1160, "errors": 440, "wall_s": 44.36, "calls_per_s": 26.2, "p50_ms": 983.5, "p95_ms": 1446.0}]
+== http://localhost:8070
+[{"threads": 10, "calls": 400, "errors": 0, "wall_s": 7.62, "calls_per_s": 52.5, "p50_ms": 134.5, "p95_ms": 197.7}, {"threads": 20, "calls": 800, "errors": 0, "wall_s": 13.52, "calls_per_s": 59.2, "p50_ms": 247.3, "p95_ms": 359.1}, {"threads": 40, "calls": 1600, "errors": 0, "wall_s": 51.31, "calls_per_s": 31.2, "p50_ms": 1083.2, "p95_ms": 1697.3}]
+
+== tools/capacity/events_scan.py (writes blocked)
+{"first_scan_s": 0.36, "first_scan_rpc": 6, "found": {"sales": 1, "receipts": 1, "bills": 1, "po_changes_first_scan": 0}, "repeat_po_scan_s": 0.181, "repeat_po_scan_rpc": 2}
+
+== Container memory at idle (docker stats)
+aerobike-smart-mrp-odoo-1 mem=291.9MiB / 7.562GiB
+aerobike-smart-mrp-db-1 mem=179.8MiB / 7.562GiB
+temporary 4-worker Odoo during bench: 524 MiB
+
+== Odoo database
+db size 57 MB
+
+== Bikes sold per month (confirmed sale order lines)
+2023-12 198
+2024-01 230
+2024-02 214
+2024-03 281
+2024-04 351
+2024-05 423
+2024-06 377
+2024-07 437
+2024-08 363
+2024-09 372
+2024-10 288
+2024-11 285
+2024-12 223
+2025-01 206
+2025-02 242
+2025-03 290
+2025-04 388
+2025-05 396
+2025-06 485
+2025-07 459
+2025-08 430
+2025-09 385
+2025-10 322
+2025-11 301
+2025-12 332
+2026-01 234
+2026-02 297
+2026-03 398
+2026-04 396
+2026-05 445
+2026-06 520
+2026-07 535
+2026-08 485
+2026-09 450
+2026-10 370
+2026-11 315
+2026-12 120

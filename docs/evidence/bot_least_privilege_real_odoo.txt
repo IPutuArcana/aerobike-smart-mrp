@@ -1,0 +1,61 @@
+# Week 14: the backend and AI agent log in as aerobike.bot, not admin (2026-12-15 11:54 TST)
+# ODOO_USER=aerobike.bot  (groups: Purchase User, MRP User, Inventory User, Sales all-docs,
+#   Accounting read-only, and the custom 'Aerobike / Planning Bot' group = reorder rules only)
+# Planning store: a fresh scratch file, so this run does not touch the demo cases.
+
+$ python -m aerobike.cli plan --agent scripted --no-prophet
+
+Planning run AEROBIKE-PLAN-20261201-c15598  status=DONE
+Forecast AB-CITY 2026-12: 216 units by seasonal_naive (test MAPE: naive 21.2%, moving_average_3 22.7%, seasonal_naive 12.1%; sigma 41.32)
+Forecast AB-TRAIL 2026-12: 116 units by seasonal_naive (test MAPE: naive 13.2%, moving_average_3 13.4%, seasonal_naive 9.9%; sigma 18)
+item           kind  D_next    L_days  sd_L  SS       ROP       available  order  severity  params        
+----------------------------------------------------------------------------------------------------------
+AB-CITY        make  216.0     5.0     1.0   30.3     66.3      30.0       253.0  Critical  PENDING_REVIEW
+AB-TRAIL       make  116.0     6.0     1.0   14.7     37.9      45.0       0.0    OK        APPLIED       
+BAT-PACK-36V   make  332.0     3.0     1.0   29.8     63.0      25.0       370.0  Critical  APPLIED       
+BMS-10S        buy   332.0     13.1    2.4   65.7     210.4     420.0      0.0    OK        APPLIED       
+CTRL-36V       buy   332.0     14.0    2.5   67.7     222.6     150.0      405.0  Critical  APPLIED       
+FRM-CITY       buy   216.0     10.1    1.5   43.4     116.0     140.0      0.0    OK        APPLIED       
+FRM-TRAIL      buy   116.0     10.1    1.6   19.9     58.9      70.0       0.0    OK        APPLIED       
+LI-CELL-21700  buy   13,280.0  34.8    6.5   5,734.3  21,152.4  21,600.0   0.0    OK        PENDING_REVIEW
+MOT-HUB-250    buy   216.0     22.1    4.0   75.6     234.6     260.0      0.0    OK        PENDING_REVIEW
+MOT-MID-500    buy   116.0     20.1    2.6   29.5     107.4     60.0       164.0  Critical  APPLIED       
+WHL-SET        buy   332.0     6.8     2.4   55.6     130.5     457.0      0.0    OK        APPLIED       
+Assembly line: 332 bikes planned vs capacity 360 (92%)
+
+Scripted fallback (not AI): status=DONE steps=9 missing=['AB-CITY', 'BAT-PACK-36V', 'CTRL-36V', 'MOT-MID-500']
+  list_requirements({}) -> {'ok': True}
+  get_bom({"product_code": "AB-CITY"}) -> {'ok': True}
+  get_bom({"product_code": "AB-TRAIL"}) -> {'ok': True}
+  get_bom({"product_code": "BAT-PACK-36V"}) -> {'ok': True}
+  create_draft_work_order({"product_code": "AB-CITY", "reason": "Critical: available 30 below ROP 66.26"}) -> {'ok': False, 'error': 'AB-CITY already has open draft mrp.production 1 from an earlier run; the planner must confirm or cancel it first'}
+  create_draft_work_order({"product_code": "BAT-PACK-36V", "reason": "Critical: available 25 below ROP 62.97"}) -> {'ok': False, 'error': 'BAT-PACK-36V already has open draft mrp.production 2 from an earlier run; the planner must confirm or cancel it first'}
+  create_draft_purchase_request({"product_code": "CTRL-36V", "reason": "Critical: available 150 below ROP 222.63"}) -> {'ok': False, 'error': 'CTRL-36V already has open draft purchase.order 289 from an earlier run; the planner must confirm or cancel it first'}
+  create_draft_purchase_request({"product_code": "MOT-MID-500", "reason": "Critical: available 60 below ROP 107.4"}) -> {'ok': False, 'error': 'MOT-MID-500 already has open draft purchase.order 290 from an earlier run; the planner must confirm or cancel it first'}
+  finish({"summary": "Scripted fallback drafted 4 requirement(s)."}) -> {'ok': True}
+Summary: Scripted fallback drafted 4 requirement(s).
+
+$ python -m aerobike.cli events --no-ai
+  [Sales] SO-289 Taipei Cycle Hub: CASE_OPENED cases=[8]
+    120 x AB-TRAIL = 103% of forecast; line load 452/360; short parts ['BAT-PACK-36V', 'CTRL-36V', 'FRM-TRAIL', 'LI-CELL-21700', 'MOT-MID-500']
+  [Warehouse] RCV-596 WHL-SET: CASE_OPENED case=9 received 297/372; procurement re-check shortage 0 (supply case None)
+  [Finance] BILL-1: CASE_OPENED case=10
+    WHL-SET: billed 372 but received 297; price 2299 vs PO 2200 (+4.5%)
+Detected 0 supplier change event(s).
+
+$ python -m aerobike.cli kpi
+  Sales        forecast_next_month={'AB-CITY': 216.0, 'AB-TRAIL': 116.0}; confirmed_this_month={'AB-TRAIL': 120.0}; awaiting_decision=1
+  Production   planned_bikes=332.0; line_capacity=360.0; utilization=92%; open_work_orders=2; open_work_order_qty=623.0; awaiting_decision=3
+  Warehouse    storage_used={'LI-CELL-21700': '9,000 / 30,000'}; receipts_this_month=1; awaiting_decision=1
+  Procurement  open_draft_rfqs=3; awaiting_decision=4
+  Finance      inventory_value_twd=6671400.0; committed_spend_twd=4077090.0; budget_twd=3500000; budget_used=116%; awaiting_decision=1
+
+# A human-only action: entering a supplier bill is Finance's job. Odoo refuses the bot:
+$ python -m aerobike.cli bill
+Refused: You are not allowed to create 'Journal Entry' (account.move) records.
+
+This operation is allowed for the following groups:
+	- Invoicing/Billing
+
+Contact your administrator to request access if necessary.
+exit code: 2

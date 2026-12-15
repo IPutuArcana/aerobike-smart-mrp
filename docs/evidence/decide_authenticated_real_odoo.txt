@@ -1,0 +1,35 @@
+Week 14: decide with a real Odoo login (Odoo 17, database aerobike, 2026-12-15T04:26Z)
+Case 3 = PLANNED_SHORTAGE BAT-PACK-36V, owner role procurement_manager.
+Run on a copy of planning_store.sqlite. Passwords come from AEROBIKE_APPROVER_PASSWORD
+(staff password from .env, admin password for the IT account); they are never printed.
+
+> lin.buyer, correct password (Odoo says: Purchase User)
+authenticated lin.buyer (Odoo uid 9) as purchase_user
+Refused: lin.buyer (purchase_user) may not decide PLANNED_SHORTAGE cases
+(exit 2)
+
+> chen.manager, wrong password
+Refused: Odoo refused the login for chen.manager
+(exit 2)
+
+> admin (IT administrator), correct password
+Refused: admin: IT administrator accounts may not decide business cases
+(exit 2)
+
+> huang.finance, correct password (Finance Manager does not own shortage cases)
+authenticated huang.finance (Odoo uid 13) as finance_manager
+Refused: huang.finance (finance_manager) may not decide PLANNED_SHORTAGE cases
+(exit 2)
+
+> chen.manager, correct password (Odoo says: Purchase Manager)
+authenticated chen.manager (Odoo uid 8) as procurement_manager
+case 3 -> APPROVED (version 2)
+(exit 0)
+
+> audit rows for case 3
+7 aerobike.bot CASE_OPENED {"case_key": "SHORTAGE:BAT-PACK-36V:2026-12-01", "severity": "Critical", "status": "READY_FOR_REVIEW"}
+59 lin.buyer UNAUTHORIZED_ATTEMPT {"auth": "odoo-login", "decision": "approve", "required": ["procurement_manager"], "role": "purchase_user"}
+60 chen.manager AUTH_FAILED {"decision": "approve", "reason": "Odoo refused the login for chen.manager"}
+61 admin UNAUTHORIZED_ATTEMPT {"auth": "odoo-login", "decision": "approve", "reason": "IT administrator accounts may not decide business cases"}
+62 huang.finance UNAUTHORIZED_ATTEMPT {"auth": "odoo-login", "decision": "approve", "required": ["procurement_manager"], "role": "finance_manager"}
+63 chen.manager STATUS_APPROVED {"auth": "odoo-login", "from": "READY_FOR_REVIEW", "note": "approve", "role": "procurement_manager"}

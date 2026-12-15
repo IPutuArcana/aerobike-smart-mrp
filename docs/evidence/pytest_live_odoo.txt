@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Arcana\Documents\Academic & Research\S2\ERP (Enterprice Resource Planing)\FINAL PROJECT\aerobike-smart-mrp
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.16.9, cov-7.1.0
+collected 14 items
+
+tests\test_odoo_live.py ...                                              [ 21%]
+tests\test_security_live.py ...........                                  [100%]
+
+============================= 14 passed in 29.19s =============================

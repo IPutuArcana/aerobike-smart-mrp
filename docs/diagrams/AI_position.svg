@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1300" viewBox="0 0 2400 1300" font-family="Segoe UI, Arial, sans-serif"><defs><marker id="seq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1E293B"/></marker><marker id="msg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="white" stroke="#1E293B"/></marker><marker id="msgStart" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7"><circle cx="5" cy="5" r="4" fill="white" stroke="#1E293B"/></marker></defs><rect width="2400" height="1300" fill="white"/><text x="40" y="48" font-size="28" font-weight="bold" fill="#1F3A5F">Where AI sits in the Aerobike planning flow</text><text x="40" y="78" font-size="15" fill="#475569">Three AI parts (purple); every quantity comes from formulas; nothing crosses the gateway except reads, min / max and drafts; people approve.</text><rect x="40" y="105" width="2320" height="140" fill="#F6FBF6" stroke="#2E7D32" rx="8"/><rect x="40" y="105" width="34" height="140" fill="#2E7D32" rx="6"/>
+<text x="57" y="179.6" font-size="13" text-anchor="middle" font-weight="bold" fill="white" transform="rotate(-90 57 175.0)">Odoo 17</text>
+<rect x="40" y="310" width="2320" height="560" fill="#FAFCFE" stroke="#1F3A5F" rx="8"/><rect x="40" y="310" width="34" height="560" fill="#1F3A5F" rx="6"/>
+<text x="57" y="594.5" font-size="13" text-anchor="middle" font-weight="bold" fill="white" transform="rotate(-90 57 590.0)">Planning system (Python, runs as aerobike.bot)</text>
+<rect x="40" y="890" width="2320" height="150" fill="#FFFBF3" stroke="#C77700" rx="8"/><rect x="40" y="890" width="34" height="150" fill="#C77700" rx="6"/>
+<text x="57" y="969.5" font-size="13" text-anchor="middle" font-weight="bold" fill="white" transform="rotate(-90 57 965.0)">People</text>
+<line x1="40" y1="290" x2="2360" y2="290" stroke="#C62828" stroke-width="2.5" stroke-dasharray="12,6"/>
+<text x="215" y="266.2" font-size="12" text-anchor="start" font-weight="bold" fill="#C62828">OdooGateway = trust boundary</text>
+<text x="215" y="281.9" font-size="11" text-anchor="start" font-weight="normal" fill="#C62828">only reads, orderpoint min / max and DRAFT orders (tagged with the run id) cross; blocked calls are logged</text>
+<rect x="120" y="145" width="330" height="80" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="285.0" y="182.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Sales orders, stock moves and quants,</text>
+<text x="285.0" y="196.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">POs, BOMs, supplier lead times, bills</text>
+<rect x="1020" y="145" width="300" height="80" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="1170.0" y="182.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Reorder rules</text>
+<text x="1170.0" y="196.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">(min = ROP, max = Target)</text>
+<rect x="1560" y="145" width="300" height="80" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="1710.0" y="182.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">DRAFT work orders and</text>
+<text x="1710.0" y="196.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">DRAFT RFQs (origin = run id)</text>
+<rect x="1960" y="145" width="330" height="80" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="2125.0" y="182.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">PO date changes, large orders,</text>
+<text x="2125.0" y="196.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">receipts, vendor bills</text>
+<text x="340" y="358.6" font-size="13" text-anchor="start" font-weight="bold" fill="#475569">Monthly planning run (plan)</text>
+<rect x="110" y="370" width="200" height="96" rx="10" fill="#EAF1F8" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="210.0" y="415.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Snapshot of</text>
+<text x="210.0" y="429.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Odoo data</text>
+<rect x="350" y="370" width="210" height="96" rx="10" fill="#EAF1F8" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="455.0" y="407.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">6 data-quality</text>
+<text x="455.0" y="422.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">checks; stop if</text>
+<text x="455.0" y="436.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">blocking</text>
+<rect x="600" y="370" width="250" height="96" rx="10" fill="#F3E8FD" stroke="#7B2CBF" stroke-width="2.6"/>
+<text x="725.0" y="407.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">AI 1: forecast</text>
+<text x="725.0" y="422.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Prophet vs 3 baselines,</text>
+<text x="725.0" y="436.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">lowest MAPE wins</text>
+<rect x="900" y="370" width="210" height="96" rx="10" fill="#EAF1F8" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="1005.0" y="407.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Formulas: BOM</text>
+<text x="1005.0" y="422.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">explosion, SS, ROP,</text>
+<text x="1005.0" y="436.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Target</text>
+<rect x="1160" y="370" width="210" height="96" rx="10" fill="#EAF1F8" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="1265.0" y="415.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Netting:</text>
+<text x="1265.0" y="429.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">requirement list</text>
+<rect x="1420" y="370" width="250" height="96" rx="10" fill="#F3E8FD" stroke="#7B2CBF" stroke-width="2.6"/>
+<text x="1545.0" y="407.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">AI 2: LangGraph agent</text>
+<text x="1545.0" y="422.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">with Gemini picks</text>
+<text x="1545.0" y="436.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">the next tool</text>
+<rect x="1730" y="370" width="230" height="96" rx="10" fill="#EAF1F8" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="1845.0" y="407.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">6 allowlisted tools,</text>
+<text x="1845.0" y="422.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Pydantic checks,</text>
+<text x="1845.0" y="436.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">max 40 steps</text>
+<polyline points="310,418.0 350,418.0" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<polyline points="560,418.0 600,418.0" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<polyline points="850,418.0 900,418.0" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<polyline points="1110,418.0 1160,418.0" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<polyline points="1370,418.0 1420,418.0" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<polyline points="1670,418.0 1730,418.0" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<polyline points="195,225 195,370" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<text x="203" y="338.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">read</text>
+<polyline points="1005,370 1005,300 1170,300 1170,225" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<text x="1013" y="338.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">min / max</text>
+<polyline points="1845,370 1845,300 1780,300 1780,225" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<text x="1853" y="338.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">draft MO / RFQ</text>
+<path d="M1845,466 L1845,496 L1545,496 L1545,470" fill="none" stroke="#7B2CBF" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#seq)"/>
+<text x="1720" y="515.9" font-size="11" text-anchor="start" font-weight="normal" fill="#7B2CBF">tool result goes back to the agent (loop)</text>
+<text x="120" y="648.5" font-size="13" text-anchor="start" font-weight="bold" fill="#475569">Between runs (events)</text>
+<rect x="1960" y="660" width="300" height="96" rx="10" fill="#EAF1F8" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="2110.0" y="705.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Read changes from Odoo;</text>
+<text x="2110.0" y="719.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">each event processed once</text>
+<rect x="1610" y="660" width="290" height="96" rx="10" fill="#EAF1F8" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="1755.0" y="697.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Division rule (formula):</text>
+<text x="1755.0" y="712.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">shortage, spike, capacity,</text>
+<text x="1755.0" y="726.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">budget, room, receipt, match</text>
+<rect x="1250" y="660" width="270" height="96" rx="10" fill="#EAF1F8" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="1385.0" y="705.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Exception case with</text>
+<text x="1385.0" y="719.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">evidence and owner role</text>
+<rect x="900" y="660" width="280" height="96" rx="10" fill="#F3E8FD" stroke="#7B2CBF" stroke-width="2.6"/>
+<text x="1040.0" y="697.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">AI 3: Gemini explainer</text>
+<text x="1040.0" y="712.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">writes a note that ends</text>
+<text x="1040.0" y="726.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">with its sources</text>
+<rect x="340" y="660" width="300" height="96" rx="10" fill="#EAF1F8" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="490.0" y="697.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">After approval: re-read Odoo;</text>
+<text x="490.0" y="712.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">qty bound to the approval;</text>
+<text x="490.0" y="726.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">create one draft RFQ</text>
+<polyline points="2125,225 2125,660" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<text x="2133" y="338.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">read</text>
+<polyline points="1960,708.0 1900,708.0" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<polyline points="1610,708.0 1520,708.0" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<polyline points="1250,708.0 1180,708.0" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<polyline points="490,660 490,620 1700,620 1700,225" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<text x="1708" y="603.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">draft RFQ</text>
+<rect x="900" y="945" width="300" height="76" rx="10" fill="#FFF4E5" stroke="#C77700" stroke-width="1.5"/>
+<text x="1050.0" y="980.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Owning manager decides the case</text>
+<text x="1050.0" y="994.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">(Odoo login; role from Odoo)</text>
+<rect x="340" y="945" width="300" height="76" rx="10" fill="#FFF4E5" stroke="#C77700" stroke-width="1.5"/>
+<text x="490.0" y="980.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Planner confirms MOs; buyer sends</text>
+<text x="490.0" y="994.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">RFQ; manager approves PO in Odoo</text>
+<rect x="1300" y="945" width="300" height="76" rx="10" fill="#FFF4E5" stroke="#C77700" stroke-width="1.5"/>
+<text x="1450.0" y="980.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Planner reviews a big parameter</text>
+<text x="1450.0" y="994.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">jump (&gt; 60%) before it applies</text>
+<polyline points="1040,756 1040,945" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<text x="1048" y="833.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">advice only</text>
+<polyline points="900,983 700,983 700,820 640,820 640,756" fill="none" stroke="#1E293B" stroke-width="1.7" marker-end="url(#seq)"/>
+<text x="708" y="863.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">approve</text>
+<polyline points="1265,466 1265,580 1575,580 1575,945" fill="none" stroke="#1E293B" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#seq)"/>
+<text x="1583" y="863.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">PARAM_JUMP case</text>
+<polyline points="340,983 95,983 95,190 120,190" fill="none" stroke="#C77700" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#seq)"/>
+<text x="103" y="928.9" font-size="11" text-anchor="start" font-weight="normal" fill="#C77700">people confirm the drafts in Odoo</text>
+<rect x="40" y="1070" width="2320" height="190" fill="white" stroke="#7B2CBF" stroke-width="1.5" rx="8"/>
+<text x="60" y="1096.9" font-size="14" text-anchor="start" font-weight="bold" fill="#7B2CBF">Where the AI decides, and where it may not</text>
+<text x="80" y="1126.2" font-size="12" text-anchor="start" font-weight="bold" fill="#1E293B">Component</text>
+<text x="470" y="1126.2" font-size="12" text-anchor="start" font-weight="bold" fill="#1E293B">Decides</text>
+<text x="1130" y="1126.2" font-size="12" text-anchor="start" font-weight="bold" fill="#1E293B">May not</text>
+<text x="80" y="1154.2" font-size="12" text-anchor="start" font-weight="bold" fill="#7B2CBF">AI 1  Prophet (machine learning)</text>
+<text x="470" y="1154.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">which forecast model fits best (MAPE on the last 6 months)</text>
+<text x="1130" y="1154.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">set a quantity; a model above 25% MAPE is not used and the last parameters stay</text>
+<text x="80" y="1180.2" font-size="12" text-anchor="start" font-weight="bold" fill="#7B2CBF">AI 2  LangGraph agent + Gemini</text>
+<text x="470" y="1180.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">which tool to call next, for which product code</text>
+<text x="1130" y="1180.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">choose a quantity (it comes from the plan), confirm, approve, post or pay; other tool names are refused</text>
+<text x="80" y="1206.2" font-size="12" text-anchor="start" font-weight="bold" fill="#7B2CBF">AI 3  Gemini explainer</text>
+<text x="470" y="1206.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">the wording of the note to the manager, with its sources</text>
+<text x="1130" y="1206.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">change a number or a case state; the note is stored as advice only</text>
+<text x="80" y="1232.2" font-size="12" text-anchor="start" font-weight="bold" fill="#1F3A5F">Formulas and rules (no AI)</text>
+<text x="470" y="1232.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">every quantity: SS, ROP, Target, order qty, shortage, budget, match</text>
+<text x="1130" y="1232.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B"></text>
+<rect x="1960" y="1112" width="26" height="20" rx="4" fill="#F3E8FD" stroke="#7B2CBF" stroke-width="1.8"/>
+<text x="1994" y="1126.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">AI component</text>
+<rect x="2150" y="1112" width="26" height="20" rx="4" fill="#EAF1F8" stroke="#1F3A5F" stroke-width="1.8"/>
+<text x="2184" y="1126.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">deterministic code</text>
+<rect x="1960" y="1146" width="26" height="20" rx="4" fill="#FFF4E5" stroke="#C77700" stroke-width="1.8"/>
+<text x="1994" y="1160.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">person decides</text>
+<rect x="2150" y="1146" width="26" height="20" rx="4" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.8"/>
+<text x="2184" y="1160.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">data in Odoo</text></svg>
