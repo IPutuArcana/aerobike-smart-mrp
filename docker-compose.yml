@@ -4,6 +4,7 @@
 #   docker compose run --rm odoo-init            # first time only: create DB + modules
 #   docker compose run --rm backend seed         # load 36 months of synthetic history
 #   docker compose run --rm backend demo         # full pipeline end to end
+#   docker compose --profile scheduler up -d scheduler   # monthly plan + detectors every 60 s
 #
 # Passwords come from .env (copy .env.example). Never commit .env.
 services:
@@ -66,6 +67,25 @@ services:
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
     volumes:
       - planning-store:/app/var     # named volume: writable by the non-root container user
+
+  scheduler:                      # event processing without anyone typing a command
+    build: .
+    profiles: ["scheduler"]
+    depends_on:
+      - odoo
+    restart: unless-stopped
+    environment:
+      AEROBIKE_BACKEND: odoo
+      ODOO_URL: http://odoo:8069
+      ODOO_DB: ${ODOO_DB:-aerobike}
+      ODOO_USER: ${ODOO_USER:-admin}
+      ODOO_PASSWORD: ${ODOO_PASSWORD:-admin}
+      AEROBIKE_STORE: /app/var/planning_store.sqlite
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    command: ["watch", "--interval", "${SCHEDULER_INTERVAL:-60}", "--now"]
+    volumes:
+      - planning-store:/app/var     # same store as `backend`, so cases and runs are shared
 
 volumes:
   pgdata:

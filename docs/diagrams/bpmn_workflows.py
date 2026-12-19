@@ -333,7 +333,7 @@ def to_be() -> str:
         "Warehouse short receipts and Finance 3-way match open cases; purchasing staff cannot enter or pay bills (separation of duties).",
     ], GREEN)
     return s.render("To-be workflow: AI-assisted dynamic planning across five divisions (Aerobike)",
-                    "BPMN 2.0. The system plans and drafts; people in each division approve; Odoo enforces who may do what. Timers show the planned schedule; in the prototype plan and events are started by command.")
+                    "BPMN 2.0. The system plans and drafts; people in each division approve; Odoo enforces who may do what. Timers are run by the scheduler service (monthly plan, detectors every 60 s).")
 
 
 def main() -> None:

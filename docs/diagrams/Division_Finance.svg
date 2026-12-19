@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="850" viewBox="0 0 1340 850" font-family="Segoe UI, Arial, sans-serif"><defs><marker id="seq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1E293B"/></marker><marker id="msg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="white" stroke="#1E293B"/></marker><marker id="msgStart" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7"><circle cx="5" cy="5" r="4" fill="white" stroke="#1E293B"/></marker></defs><rect width="1340" height="850" fill="white"/><text x="40" y="48" font-size="28" font-weight="bold" fill="#1F3A5F">Division workflow - Finance: vendor bill and budget</text><text x="40" y="78" font-size="15" fill="#475569">BPMN 2.0. Same case life cycle in every division; only the rule, the threshold and the approver change. Dashed arrows = hand-off to another unit.</text><rect x="40" y="100" width="1260" height="420" fill="white" stroke="#1E293B" stroke-width="1.8"/><rect x="40" y="100" width="40" height="420" fill="#1F3A5F"/>
+<text x="60" y="314.9" font-size="14" text-anchor="middle" font-weight="bold" fill="white" transform="rotate(-90 60 310.0)">Aerobike (Odoo 17 + system)</text>
+<rect x="120" y="100" width="1180" height="110" fill="white" stroke="#94A3B8"/><rect x="80" y="100" width="40" height="110" fill="#DCE6F2" stroke="#94A3B8"/>
+<text x="100" y="152.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F3A5F" transform="rotate(-90 100 155.0)">AP clerk</text>
+<text x="100" y="166.4" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F3A5F" transform="rotate(-90 100 155.0)">(kao.finance)</text>
+<rect x="120" y="210" width="1180" height="150" fill="#EEF4FB" stroke="#94A3B8"/><rect x="80" y="210" width="40" height="150" fill="#DCE6F2" stroke="#94A3B8"/>
+<text x="100" y="289.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F3A5F" transform="rotate(-90 100 285.0)">Planning system</text>
+<rect x="120" y="360" width="1180" height="160" fill="white" stroke="#94A3B8"/><rect x="80" y="360" width="40" height="160" fill="#DCE6F2" stroke="#94A3B8"/>
+<text x="100" y="444.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F3A5F" transform="rotate(-90 100 440.0)">Finance Manager</text>
+<circle cx="150" cy="155" r="16" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<rect x="142" y="149.5" width="16" height="11" fill="white" stroke="#1E293B"/><polyline points="142,149.5 150,156 158,149.5" fill="none" stroke="#1E293B"/>
+<text x="150" y="190.8" font-size="11" text-anchor="middle" font-weight="normal" fill="#475569">Vendor bill</text>
+<rect x="195" y="124.0" width="150" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="270.0" y="152.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Enter the draft</text>
+<text x="270.0" y="166.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">vendor bill</text>
+<polyline points="166,155 195,155" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<rect x="200" y="257.0" width="140" height="66" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="270.0" y="279.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">3-way match:</text>
+<text x="270.0" y="294.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">bill vs received</text>
+<text x="270.0" y="308.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">vs PO price</text>
+<polyline points="270,186 270,257" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<polygon points="430,265 455,290 430,315 405,290" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<path d="M422,282 L438,298 M438,282 L422,298" stroke="#1E293B" stroke-width="3"/>
+<text x="430" y="331.2" font-size="11" text-anchor="middle" font-weight="normal" fill="#475569">Every line</text>
+<text x="430" y="344.4" font-size="11" text-anchor="middle" font-weight="normal" fill="#475569">matches?</text>
+<polyline points="340,290 405,290" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<polyline points="430,265 430,232 655,232" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<text x="438" y="249.8" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">yes</text>
+<circle cx="670" cy="232" r="15" fill="white" stroke="#1E293B" stroke-width="4"/>
+<text x="692" y="235.8" font-size="11" text-anchor="start" font-weight="normal" fill="#1E293B">Bill can be posted</text>
+<rect x="510" y="277.0" width="170" height="66" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="595.0" y="299.8" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Open MATCH_</text>
+<text x="595.0" y="314.2" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">EXCEPTION;</text>
+<text x="595.0" y="328.6" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">hold payment</text>
+<polyline points="455,290 480,290 480,310 510,310" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<text x="458" y="283.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">no</text>
+<rect x="530" y="407.0" width="150" height="66" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="605.0" y="437.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Review lines</text>
+<text x="605.0" y="451.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">and variance</text>
+<polyline points="595,343 595,407" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<polygon points="760,415 785,440 760,465 735,440" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<path d="M752,432 L768,448 M768,432 L752,448" stroke="#1E293B" stroke-width="3"/>
+<text x="728" y="427.9" font-size="11" text-anchor="end" font-weight="normal" fill="#1E293B">Decision</text>
+<polyline points="680,440 735,440" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<rect x="850" y="367.0" width="170" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="935.0" y="395.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Approve hold:</text>
+<text x="935.0" y="409.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">ask for credit note</text>
+<polyline points="760,415 760,398 850,398" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<text x="770" y="389.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">approve</text>
+<rect x="850" y="451.0" width="170" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="935.0" y="479.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">Reject: accept the</text>
+<text x="935.0" y="493.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#1E293B">variance with note</text>
+<polyline points="760,465 760,482 850,482" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<text x="770" y="499.9" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">reject</text>
+<circle cx="1180" cy="398" r="15" fill="white" stroke="#1E293B" stroke-width="4"/><rect x="1172" y="392.5" width="16" height="11" fill="#1E293B"/><polyline points="1172,392.5 1180,399 1188,392.5" fill="none" stroke="white"/>
+<polyline points="1020,398 1165,398" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<circle cx="1080" cy="482" r="15" fill="white" stroke="#1E293B" stroke-width="4"/>
+<polyline points="1020,482 1065,482" fill="none" stroke="#1E293B" stroke-width="1.6" marker-end="url(#seq)"/>
+<rect x="40" y="550" width="1260" height="110" fill="white" stroke="#1E293B" stroke-width="1.8"/><rect x="40" y="550" width="40" height="110" fill="#1F3A5F"/>
+<text x="60" y="609.9" font-size="14" text-anchor="middle" font-weight="bold" fill="white" transform="rotate(-90 60 605.0)">Other units</text>
+<rect x="1090" y="574.0" width="180" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="1180.0" y="602.2" font-size="11" text-anchor="middle" font-weight="normal" fill="#1E293B">Supplier: corrected</text>
+<text x="1180.0" y="615.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#1E293B">bill</text>
+<polyline points="1180,413 1180,574" fill="none" stroke="#1E293B" stroke-width="1.4" stroke-dasharray="7,5" marker-start="url(#msgStart)" marker-end="url(#msg)"/>
+<rect x="845" y="574.0" width="180" height="62" rx="9" fill="white" stroke="#1E293B" stroke-width="1.6"/>
+<text x="935.0" y="602.2" font-size="11" text-anchor="middle" font-weight="normal" fill="#1E293B">Procurement: update</text>
+<text x="935.0" y="615.5" font-size="11" text-anchor="middle" font-weight="normal" fill="#1E293B">the PO price</text>
+<polyline points="935,513 935,574" fill="none" stroke="#1E293B" stroke-width="1.4" stroke-dasharray="7,5" marker-start="url(#msgStart)" marker-end="url(#msg)"/>
+<rect x="40" y="685" width="1260" height="144" fill="white" stroke="#1F3A5F" stroke-width="1.5" rx="6"/>
+<text x="54" y="707.9" font-size="14" text-anchor="start" font-weight="bold" fill="#1F3A5F">Rules and controls (regulation of this division)</text>
+<circle cx="66" cy="729" r="12" fill="#1F3A5F"/>
+<text x="66" y="733.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">1</text>
+<text x="86" y="733.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">Rule 1 (3-way match): billed &lt;= received, billed &lt;= ordered, price within 2% of the PO</text>
+<circle cx="66" cy="751" r="12" fill="#1F3A5F"/>
+<text x="66" y="755.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">2</text>
+<text x="86" y="755.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">Rule 2 (budget): committed spend this month + new RFQ &gt; NT$3.5M -&gt; BUDGET_OVERRUN</text>
+<circle cx="66" cy="773" r="12" fill="#1F3A5F"/>
+<text x="66" y="777.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">3</text>
+<text x="86" y="777.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">Approver: Finance Manager, the second key on every emergency RFQ (dual control)</text>
+<circle cx="66" cy="795" r="12" fill="#1F3A5F"/>
+<text x="66" y="799.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">4</text>
+<text x="86" y="799.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">A rejected budget case sends the supply case back to NEEDS_VERIFICATION</text>
+<circle cx="66" cy="817" r="12" fill="#1F3A5F"/>
+<text x="66" y="821.2" font-size="12" text-anchor="middle" font-weight="bold" fill="white">5</text>
+<text x="86" y="821.2" font-size="12" text-anchor="start" font-weight="normal" fill="#1E293B">Payment stays on hold until the case is closed; every decision is in audit_log</text></svg>

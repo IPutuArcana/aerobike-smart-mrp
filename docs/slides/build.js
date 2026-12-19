@@ -211,6 +211,23 @@ s.addText([
 ], { x: X0 + 0.25, y: 5.8, w: CW - 0.5, h: 0.85, fontSize: 14, margin: 0, valign: "middle", isTextBox: true });
 s.addNotes(NOTES.divisions);
 
+// 8b one workflow per division
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "What it does" });
+head(s, "What it does · One workflow per division", "Five divisions, one case life cycle");
+frameImage(s, D("Division_Procurement.png"), [2010, 1275], { x: X0, y: TOP, w: 7.7, h: 5.1 }, "BPMN diagram of the Procurement workflow: buyer updates the PO date, the system checks cover, opens a supplier shortage case, the Procurement Manager approves or rejects, and the case is handed to Finance and Warehouse", "procurement workflow");
+s.addText("Same 5 steps in every division", { x: 8.65, y: TOP, w: 4.083, h: 0.4, fontSize: 18, bold: true, color: C.text1, margin: 0, isTextBox: true });
+[["Trigger", "an Odoo record changes or the month starts"],
+ ["Rule", "one deterministic check with a set threshold"],
+ ["Case", "evidence attached, one owner"],
+ ["Approver", "the division's manager, logged in to Odoo"],
+ ["Hand-off", "the next division gets its own case"]].forEach(([t, d], i) => {
+  numDot(s, i + 1, 8.65, TOP + 0.62 + i * 0.72, C.accent2, 0.38);
+  s.addText([{ text: t + "  ", options: { bold: true, color: C.text1 } }, { text: d, options: { color: C.text2 } }],
+    { x: 9.18, y: TOP + 0.55 + i * 0.72, w: 3.55, h: 0.55, fontSize: 14, margin: 0, valign: "middle", isTextBox: true });
+});
+s.addText("Only the rule, the threshold and the approver change. All five diagrams: report, Appendix B.", { x: 8.65, y: TOP + 4.25, w: 4.083, h: 0.8, fontSize: 13, italic: true, color: C.text2, margin: 0, valign: "top", isTextBox: true });
+s.addNotes(NOTES.divflow);
+
 // 9 story
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "What it does" });
 head(s, "What it does · Event-driven, demo month 1 Dec 2026", "One supplier delay, five divisions");
@@ -317,10 +334,42 @@ s.addTable([thead(["KPI", "Result"]), ...tbl([
   ["Draft completeness", "5 / 5 with real Gemini, 0 wrong or extra; 0 duplicates after a re-run"],
   ["Shortage detection", "precision 2 / 2, recall 2 / 2, 0 false alarms (n = 4)"],
   ["Access control", "31 / 31 actions behave as the permission matrix says"],
-  ["Automated tests", "143 / 143 pass (129 in memory, 14 on live Odoo); coverage 93%"],
+  ["Automated tests", "160 / 160 pass (146 in memory, 14 on live Odoo); coverage 93%"],
 ])], { x: X0, y: TOP, w: CW, colW: [3.6, 8.533], fontSize: 14, color: C.text1, border: { type: "solid", pt: 0.5, color: HEX.accent4 }, rowH: 0.42, valign: "middle", objectName: "results table" });
 s.addText("Synthetic data: these numbers prove the pipeline works as designed, not real-world accuracy.", { x: X0, y: 6.05, w: CW, h: 0.4, fontSize: 14, italic: true, color: C.text2, margin: 0, isTextBox: true });
 s.addNotes(NOTES.results);
+
+// 13b static vs dynamic replay
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evaluation" });
+head(s, "Evaluation · Static against dynamic reorder rule", "Fewer stockouts without simply holding more");
+{
+  const rp = JSON.parse(require("fs").readFileSync(path.join(PROJ, "docs", "evidence", "replay_results.json"), "utf8"));
+  const [yy, mm] = rp.window[0].split("-").map(Number);
+  const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const idx = [];
+  for (let i = 0; i < rp.cells_daily.static.length; i += 7) idx.push(i);
+  const labels = idx.map((i) => { const d = new Date(Date.UTC(yy, mm - 1, 1 + i)); return `${mon[d.getUTCMonth()]} ${d.getUTCDate()}`; });
+  const k = (key) => idx.map((i) => Math.round(rp.cells_daily[key][i] / 100) / 10);
+  s.addChart(pres.charts.LINE, [
+    { name: "Static rule (today)", labels, values: k("static") },
+    { name: "Dynamic rule (our system)", labels, values: k("dynamic") },
+  ], {
+    x: X0, y: TOP, w: 7.6, h: 4.6, lineSize: 2, lineDataSymbol: "none", chartColors: [HEX.accent1, HEX.accent2],
+    showTitle: true, title: "Lithium cells on hand, thousands (weekly, Dec 2025 to Nov 2026)", titleFontSize: 14, titleColor: HEX.dk1, titleFontFace: "+mn-lt",
+    showLegend: true, legendPos: "b", legendFontSize: 12, legendFontFace: "+mn-lt", legendColor: HEX.dk2,
+    catAxisLabelColor: HEX.dk2, valAxisLabelColor: HEX.dk2, catAxisLabelFontSize: 11, valAxisLabelFontSize: 12,
+    catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt", catAxisLabelFrequency: 8,
+    valAxisMinVal: 0, valAxisMaxVal: 30, valAxisMajorUnit: 10,
+    valGridLine: { color: HEX.accent4, size: 0.5 }, catGridLine: { style: "none" },
+    altText: "Line chart of lithium cells on hand each week for a year; the static rule drops to zero many times from March to November, the dynamic rule stays above zero most of the year",
+    objectName: "replay chart",
+  });
+  s.addText("Replay on synthetic data: same demand and same supplier delays for every rule. Where a line hits zero, assembly stops.", { x: X0, y: 6.3, w: 7.6, h: 0.5, fontSize: 12, italic: true, color: C.text2, margin: 0, valign: "top", isTextBox: true });
+}
+stat(s, 8.6, TOP, 4.133, "99 → 10", "days without cells in 12 months", 1);
+stat(s, 8.6, TOP + 1.6, 4.133, "1,404 → 107", "bikes not built for a missing part (at least)", 2);
+stat(s, 8.6, TOP + 3.2, 4.133, "52% less stock", "than a static rule set for the peak (NT$4.45M vs 9.26M)", 3);
+s.addNotes(NOTES.replay);
 
 // 14 capacity
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evaluation" });
@@ -351,7 +400,7 @@ s.addTable([thead(["Resource", "Use at peak"]), ...tbl([
   ["Cell supplier", "1 supplier, 40-day lead time"],
   ["Approvals", "1 Procurement Manager, no deputy"],
   ["Odoo server", "about 5% of measured capacity"],
-  ["Planning bot", "0.05% (0.47 s every 15 min)"],
+  ["Planning bot", "0.8% (0.47 s every 60 s)"],
 ])], { x: 7.9, y: TOP, w: 4.833, colW: [1.75, 3.083], fontSize: 14, color: C.text1, border: { type: "solid", pt: 0.5, color: HEX.accent4 }, rowH: 0.42, valign: "middle", objectName: "utilisation table" });
 card(s, 7.9, 4.45, 4.833, 1.95, C.background2, "sizing card");
 s.addText([
@@ -368,13 +417,13 @@ head(s, "Evaluation · Limits and next steps", "What a prototype cannot prove ye
 const bullets = (items) => items.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < items.length - 1 } }));
 [["Limitations", C.accent1, [
   "Synthetic data (seed 42), one plant, one warehouse; NT$ figures while Odoo’s currency is USD",
-  "Events found by running the events command; no scheduler configured",
+  "Scheduler polls Odoo every 60 s; Odoo does not push events",
   "Capacity is one number for the whole line",
   "Large order, short receipt and bill are made by commands standing in for people",
   "Scripted demo takes typed names; no two-factor login",
 ]], ["With more time or budget", C.accent2, [
-  "Real plant history; price and promotions as Prophet regressors",
-  "Case approval inside Odoo, with two-factor login",
+  "Shadow run on real plant history: MAPE <= 20%",
+  "Case approval inside Odoo: 100% of decisions there",
   "Odoo scheduled actions or webhooks instead of polling",
   "Capacity per work centre; PostgreSQL planning store",
   "A second cell supplier and more warehouses",

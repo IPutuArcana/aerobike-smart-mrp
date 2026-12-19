@@ -1,0 +1,37 @@
+# Scheduler evidence, 2026-12-19T06:54Z
+## 1. Real Odoo 17, store copied from the last demo run (December plan already DONE)
+$ python -m aerobike.cli watch --interval 5 --cycles 3 --no-ai
+Scheduler started: every 5 s, 3 tick(s).
+  [Sales] SO-289 Taipei Cycle Hub: CASE_OPENED cases=[9]
+    120 x AB-TRAIL = 103% of forecast; line load 452/360; short parts ['BAT-PACK-36V', 'CTRL-36V', 'FRM-TRAIL', 'LI-CELL-21700', 'MOT-MID-500', 'WHL-SET']
+  [Warehouse] RCV-596 WHL-SET: CASE_OPENED case=10 received 297/372; procurement re-check shortage 0 (supply case None)
+  [Finance] BILL-1: CASE_OPENED case=11
+    WHL-SET: billed 372 but received 297; price 2299 vs PO 2200 (+4.5%)
+Detected 0 supplier change event(s).
+[tick 1 14:54:45] plan already done this month; supplier events 0
+Detected 0 supplier change event(s).
+[tick 2 14:54:50] plan already done this month; supplier events 0
+Detected 0 supplier change event(s).
+[tick 3 14:54:56] plan already done this month; supplier events 0
+
+## 2. Odoo stopped while the scheduler runs (outage), then started again
+$ python -m aerobike.cli watch --interval 10 --cycles 6 --no-ai   (odoo container stopped after tick 1, started after tick 3)
+Scheduler started: every 10 s, 6 tick(s).
+Detected 0 supplier change event(s).
+[tick 1 14:55:09] plan already done this month; supplier events 0
+   >> docker stop odoo at 14:55:14
+WARNING aerobike.scheduler: scheduler tick failed: Odoo not reachable at http://localhost:8069/jsonrpc: ConnectionError
+[tick 2 14:55:23] plan already done this month; supplier events 0; ERROR OdooError: Odoo not reachable at http://localhost:8069/jsonrpc: ConnectionError
+   >> docker start odoo at 14:55:36
+WARNING aerobike.scheduler: scheduler tick failed: Odoo not reachable at http://localhost:8069/jsonrpc: ConnectionError
+[tick 3 14:55:37] plan already done this month; supplier events 0; ERROR OdooError: Odoo not reachable at http://localhost:8069/jsonrpc: ConnectionError
+Detected 0 supplier change event(s).
+[tick 4 14:55:48] plan already done this month; supplier events 0
+Detected 0 supplier change event(s).
+[tick 5 14:55:58] plan already done this month; supplier events 0
+Detected 0 supplier change event(s).
+[tick 6 14:56:08] plan already done this month; supplier events 0
+
+## Audit rows written by the scheduler
+2026-12-19T06:55:23.569760Z aerobike.scheduler SCHEDULER_ERROR {"as_of": "2026-12-01T08:00:00", "error": "OdooError: Odoo not reachable at http://localhost:8069/jsonrpc: ConnectionError"}
+2026-12-19T06:55:37.172481Z aerobike.scheduler SCHEDULER_ERROR {"as_of": "2026-12-01T08:00:00", "error": "OdooError: Odoo not reachable at http://localhost:8069/jsonrpc: ConnectionError"}

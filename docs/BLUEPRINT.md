@@ -410,8 +410,8 @@ shortage cases daily during the riding season.
 * Netting does not yet count open draft orders as supply; instead the agent refuses to stack a
   second draft on an open one.
 * Single-supplier risk for cells (R24) is a business decision, not a software control.
-* Division events are detected by polling (`events`), not pushed by Odoo; in production `events`
-  would run every 15 minutes and `plan` on the first working day of the month.
+* Division events are detected by polling, not pushed by Odoo: the scheduler (`watch`, docker-compose
+  `scheduler`) runs the detectors every 60 s and `plan` once a month.
 * Capacity is one number for the whole line (bikes per month), not per work centre or routing.
 * The budget counts our plan drafts and POs confirmed this month; it does not include other
   spending outside purchasing.

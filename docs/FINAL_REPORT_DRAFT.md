@@ -32,6 +32,17 @@ without knowing the receipt was short.
 | O3 | A supplier delay becomes a decision, not an e-mail | case opened at the next event check, with evidence | 0.19 s from event to case |
 | O4 | The AI never acts alone | 0 unauthorized approvals, 0 blocked calls reaching Odoo | 0 and 0 |
 | O5 | Each division sees the problems that are theirs | Sales, Production, Procurement, Warehouse, Finance each have a rule, a case and an approver | 13 cases across 5 divisions in one run |
+| O6 | Fewer stockouts without simply holding more stock | fewer stockout days than the current static rule, at less stock than a static rule set for the peak | cells: 99 -> 10 stockout days a year; stock 52% below the peak rule |
+
+**Business benefit, in numbers.** We replayed the last 12 months (Dec 2025 to Nov 2026) twice on
+the same demand and the same supplier delays: once with the reorder rule Aerobike uses today
+and once with the monthly dynamic rule (section 11). The dynamic rule cut the days without
+lithium cells from 99 to 10 and the bikes that could not be built for a missing bought part from
+at least 1,404 to at least 107. At an average gross margin of about NT$23,400 a bike, those
+1,297 bikes are about NT$30M of margin a year. The price is more stock: about NT$2.1M more on
+average, which costs about NT$0.5M a year to hold at a 25% holding rate. These are results on
+synthetic data and assume the assembly line can build what is sold (the CAPACITY case asks for
+the overtime that needs); they show the size of the effect, not a forecast of real savings.
 
 ## 2. Current workflow and how AI changes it
 
@@ -53,6 +64,27 @@ green. In short:
   cases for the division that owns them, and cases hand work to each other across divisions.
 * **People** approve: only the owning manager, logged in to Odoo, can decide a case; Odoo's
   own two-step PO approval and access rights stop the buyer and the bot.
+
+**One workflow per division.** Five divisions with different rules could easily become five
+separate processes. We kept one case life cycle for all of them (trigger, deterministic rule,
+case with evidence, the division's approver decides, hand-off to the next division) and let only
+the rule, the threshold and the approver change. Appendix B draws each division's workflow in
+BPMN 2.0 with its rules and controls (Figures B1 to B5): Sales (large dealer order), Production
+(line capacity), Procurement (supplier delay), Warehouse (short delivery and room limit) and
+Finance (3-way match and budget).
+
+**As-is against to-be, measured.** The table compares the two processes on the same 12 months
+of demand and supplier delays (replay in section 11) and on the real system's timings.
+
+| Measure | As-is (static min / max, e-mail) | To-be (dynamic, cases) |
+|---|---|---|
+| Days without lithium cells, Dec 2025 to Nov 2026 | 99 | 10 |
+| Cell fill rate (demand served from stock) | 70.6% | 97.8% |
+| Bikes not built for a missing bought part (at least) | 1,404 | 107 |
+| Average value of bought parts in stock | NT$2.34M | NT$4.45M |
+| Supplier delay to a decision on the table | days (found by e-mail) | 0.19 s to an open case |
+| Short receipt or wrong bill found | at payment, if at all | at receipt / at bill entry, as a case |
+| Who approves an emergency purchase | by chat, no record | Procurement Manager, then Finance, all logged |
 
 ## 3. System design: database and data flow
 
@@ -163,14 +195,22 @@ wheel sets arrive -> SHORT_RECEIPT and a Procurement re-check. The supplier bill
 -> MATCH_EXCEPTION -> Finance holds the payment.
 
 Processing times on the real system: event to case 0.19 s, case to AI note 0.78 s, approval to
-draft RFQ (including a fresh re-read) 0.26 s. In the prototype `events` is started by command;
-in production it would run every 15 minutes and `plan` on the first working day of the month.
+draft RFQ (including a fresh re-read) 0.26 s.
+
+**Scheduler.** Nobody has to type a command for the process to run. `watch` (also the
+`scheduler` service in docker-compose, every 60 s) runs the monthly plan once when the month has
+no finished run, and on every tick runs all division detectors. Because every event is processed
+once, a quiet tick changes nothing. If Odoo is down, the tick fails, the error goes to the audit
+log, and the scheduler reconnects on the next tick. We tested this on the real system by stopping
+the Odoo container during a run: two ticks logged SCHEDULER_ERROR and the third continued
+normally (`docs/evidence/scheduler_watch.txt`). The scheduler only opens cases and drafts;
+approvals stay with people.
 
 ## 8. System screens and functions
 
 Users work in the normal Odoo screens; the planning system adds no separate web UI. The
-command line (`python -m aerobike.cli ...`) stands in for the scheduler and for the approval
-screen. Screenshots are in `docs/screenshots/` (index in its README):
+scheduler runs planning and detection on its own; the command line (`python -m aerobike.cli
+...`) is left for the approval step and for the demo. Screenshots are in `docs/screenshots/` (index in its README):
 
 | Function | Where | Screenshot |
 |---|---|---|
@@ -184,13 +224,14 @@ screen. Screenshots are in `docs/screenshots/` (index in its README):
 | Access checks and authenticated approval | CLI `security-check`, `decide` | 12, 13 |
 
 Main commands: `seed`, `plan`, `events`, `cases`, `decide`, `act`, `kpi`, `audit`,
-`seed-users`, `security-check`, and `demo` (the whole story in one run).
+`seed-users`, `security-check`, `watch` (the scheduler), `replay` (static against dynamic rule)
+and `demo` (the whole story in one run).
 
 ## 9. Implementation details
 
 | Package | Purpose | Lines |
 |---|---|---|
-| `planning/` | snapshot, forecast (Prophet + baselines), BOM explosion, SS / ROP / target, netting, run | 685 |
+| `planning/` | snapshot, forecast (Prophet + baselines), BOM explosion, SS / ROP / target, netting, run, static-vs-dynamic replay | 903 |
 | `divisions/` | Sales, Production, Warehouse, Finance rules and the per-division KPIs | 611 |
 | `security/` | Odoo logins per role, access checks, approver authentication | 466 |
 | `agent/` | LangGraph graph, 6 tools with Pydantic validation, Gemini client with retries | 446 |
@@ -198,8 +239,8 @@ Main commands: `seed`, `plan`, `events`, `cases`, `decide`, `act`, `kpi`, `audit
 | `odoo/` | JSON-RPC client, gateway (allowlist), in-memory stand-in for tests | 346 |
 | `data/` | synthetic 36-month history and loader into Odoo | 304 |
 | `governance/` | planning store, audit log, data-quality checks | 295 |
-| `cli.py`, `config.py`, `catalog.py` | commands, policy numbers, products and BOM | 712 |
-| `tests/` | unit, integration, end-to-end and live tests | about 1,500 |
+| `cli.py`, `config.py`, `catalog.py`, `scheduler.py` | commands, scheduler loop, policy numbers, products and BOM | 872 |
+| `tests/` | unit, integration, end-to-end and live tests | about 1,700 |
 
 Stack: Python 3.12, Odoo 17, PostgreSQL 15, Prophet, LangGraph, Google Gemini, SQLite, Docker
 Compose. Secrets come from environment variables (`.env`, not committed).
@@ -216,6 +257,7 @@ defects found and fixed). For the demo we suggest five cases of about one minute
 | 3 | Finance second key | the emergency RFQ waits for Finance; the Procurement Manager cannot approve the budget case | audit rows 45 to 50 (screenshot 11) |
 | 4 | Security | `security-check` 31 / 31; the buyer opens supplier payments in Odoo and is refused | screenshots 08, 12 |
 | 5 | Bill mismatch | the 3-way match holds the bill for the Finance Manager | case 13 (screenshot 11) |
+| 6 | Scheduler and outage | `watch` runs on its own; stopping Odoo gives logged errors, then it recovers | `scheduler_watch.txt` |
 
 Before the demo: reset Odoo, run `seed` and `seed-users` (see README), and check case numbers
 with `cases`.
@@ -232,7 +274,8 @@ with `cases`.
 | Shortage detection | precision and recall on labelled scenarios | 2 / 2 and 2 / 2, 0 false alarms in 2 normal cases (n = 4) |
 | Access control | allowed and forbidden actions that behave as the matrix says | 31 / 31 |
 | Unauthorized approvals | approvals by a role without rights | 0 (all attempts refused and logged) |
-| Automated tests | passed / run | 143 / 143 (129 in memory, 14 on live Odoo); coverage 93% |
+| Automated tests | passed / run | 160 / 160 (146 in memory, 14 on live Odoo); coverage 93% |
+| Stockouts, static against dynamic rule | days without cells in 12 months (replay) | 99 against 10 |
 | Speed | event to case; approval to draft; agent run | 0.19 s; 0.26 s; 9.2 s for 10 Gemini tool calls |
 
 **How to read these numbers.** The forecast is well inside the 25% limit, but Prophet did not
@@ -241,6 +284,37 @@ that baseline is hard to beat, and the system chose it as designed. Detection pr
 recall use only four labelled scenarios, so they show the rule works as specified, not how often
 it is right in a real plant. All data is synthetic, so the results prove that the pipeline works,
 not real-world accuracy.
+
+### Static against dynamic reorder rule (replay)
+
+Proposal slide 12 promised this test. `python -m aerobike.cli replay` simulates every day from
+Dec 2025 to Nov 2026 for all 8 bought parts (`planning/replay.py`, results in
+`docs/evidence/replay_static_vs_dynamic.txt`). Daily use is the month's real bike sales exploded
+through the BOM. When stock plus open orders falls below the reorder point, an order goes out up
+to the target, and its lead time is drawn from the supplier's spread with the same random draw
+for every rule, including the cell supplier's slip to about 40 days from September. Demand that
+stock cannot meet is lost. Three rules are compared:
+
+* **Static (today):** the min / max set a year ago, never changed.
+* **Static at the peak:** one min / max set to the highest monthly value the dynamic rule ever
+  chose. It is a fair rival because it is not out of date, but it needs hindsight no planner has.
+* **Dynamic (our system):** recomputed on the 1st of each month from the forecast and the last
+  12 months of receipts, with the room limit for cells.
+
+| 12 months, all bought parts | Static (today) | Static at the peak | Dynamic |
+|---|---|---|---|
+| Days without cells | 99 | 0 | 10 |
+| Cell fill rate | 70.6% | 100% | 97.8% |
+| Worst other part, stockout days | 84 (hub motor) | 0 | 12 (mid-drive motor) |
+| Bikes not built for a missing part (at least) | 1,404 | 0 | 107 |
+| Average stock value | NT$2.34M | NT$9.26M | NT$4.45M |
+
+**What the replay shows.** The old rule is cheap but runs out every summer and after the cell
+supplier slipped. A rule set for the peak never runs out but holds about twice the dynamic rule's
+stock all year. The dynamic rule keeps 97.8% of cell demand served at 52% less stock than the peak
+rule. With baselines only (no Prophet) the gap is 37%: in June 2026 Prophet forecast high, which
+lifted the peak rule, so we quote the range 37% to 52%. The 10 dynamic stockout days fall in
+February and April, while the forecast was still catching up with the spring ramp.
 
 ### Capacity, utilisation and bottlenecks
 
@@ -251,9 +325,9 @@ based on 360 bikes a month).
 | Resource | Capacity | Used at peak | Utilisation |
 |---|---|---|---|
 | Assembly line | 360 bikes per month | 535 (July 2026), 404 on average | 149% peak, 112% average |
-| Odoo, single process (our Docker setup) | about 30 to 40 calls per second (measured) | about 1.6 calls per second | about 5% |
-| Odoo, 4 workers | about 50 to 95 calls per second (measured) | about 1.6 calls per second | 2 to 3% |
-| Planning bot | always on | 0.47 s per event scan every 15 min, plus about 11 s a month | about 0.05% |
+| Odoo, single process (our Docker setup) | about 30 to 40 calls per second (measured) | about 1.7 calls per second | about 5% |
+| Odoo, 4 workers | about 50 to 95 calls per second (measured) | about 1.7 calls per second | 2 to 3% |
+| Planning bot | always on | 0.47 s per event scan every 60 s, plus about 11 s a month | about 0.8% |
 
 **The bottleneck is the assembly line, not the IT.** Demand exceeded the line in 8 of 11 months
 of 2026, and even building ahead in winter cannot close the gap: 4,445 bikes were needed against
@@ -267,8 +341,12 @@ on a 4 vCPU / 8 GB server (Odoo 17 deployment guide sizing).
 
 * **Data.** Synthetic history (seed 42), one company, one warehouse; our numbers are in NT$ while
   Odoo's company currency is left at USD.
-* **Time.** Events are found by polling with `events`, not pushed by Odoo, and no scheduler is
-  configured; capacity is one number for the whole line, not per work centre.
+* **Time.** The scheduler polls Odoo every 60 s; Odoo does not push events. Capacity is one
+  number for the whole line, not per work centre.
+* **Replay.** It is a simulation on synthetic data: demand is spread evenly over each month,
+  lost demand is not carried forward, and the assembly line is assumed able to build what is sold.
+* **Approval screen.** Managers decide cases with the `decide` command after an Odoo login; there
+  is no approval screen inside Odoo yet (roadmap step 2).
 * **Scope.** Netting does not count open drafts as supply (the agent refuses to stack a second
   draft instead); the budget covers purchasing only. The demo creates the large order, the short
   receipt and the bill with commands that stand in for people.
@@ -279,16 +357,20 @@ on a 4 vCPU / 8 GB server (Odoo 17 deployment guide sizing).
 
 ## 13. Discussion: what we would do with more time or budget
 
-1. **Real data.** Run on a real plant's history and retrain; add promotions and price as Prophet
-   regressors, where it should beat the seasonal baseline.
-2. **Approval inside Odoo.** A small Odoo module showing the cases in the user's own Odoo
-   session, with two-factor login, so no command line is needed.
-3. **Scheduling and push events.** Odoo scheduled actions or webhooks instead of polling;
-   `plan` on the first working day, `events` every 15 minutes.
-4. **Capacity per work centre** with routings, so CAPACITY cases name the bottleneck station.
-5. **PostgreSQL planning store** next to Odoo, with backups and a read-only reporting role.
-6. **Multi-warehouse and a second cell supplier**, which reduces the single-supplier risk
-   (R24) that software alone cannot remove.
+The prototype proves the pipeline on synthetic data. The roadmap below takes it to a real plant
+in about nine months; every step has a number that says whether it worked.
+
+| Step | Month | What | Done when |
+|---|---|---|---|
+| 1. Shadow run on real data | 1 to 3 | Load at least 24 months of real sales and PO history, retrain, run beside the planner without writing to Odoo | forecast MAPE <= 20%; the planner accepts at least 80% of proposed min / max unchanged |
+| 2. Approval inside Odoo | 3 to 4 | A small Odoo module that lists cases in the user's own Odoo session, with an Approve button and two-factor login | 100% of decisions made in Odoo, none on the command line; half of the cases decided within one working day |
+| 3. Push events | 4 | Odoo automated actions call the backend instead of 60 s polling | event to case under 5 s; 0 missed events in a 30-day reconciliation |
+| 4. Planning store on PostgreSQL | 4 | Move the SQLite store next to Odoo, daily backup, read-only reporting role | restore tested every quarter; at most 24 h of data lost |
+| 5. Capacity per work centre | 5 to 6 | Routings and work centres in Odoo, so CAPACITY names the station | planned against actual line load within 5% |
+| 6. Second cell supplier, second warehouse | 6 to 9 | Qualify a second cell supplier (risk R24) and split the cell room | days without cells <= 5 a year in the replay and in production |
+
+Promotions and price as Prophet regressors belong in step 1: with real promotions Prophet should
+beat the seasonal baseline, which it does not on our synthetic data.
 
 ---
 

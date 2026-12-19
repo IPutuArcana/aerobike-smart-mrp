@@ -1,0 +1,16 @@
+# python -m aerobike.cli replay --out docs/evidence/replay_results.json   (run 2026-12-19T06:53Z, seed 42, Prophet + baselines)
+Replay 2025-12 .. 2026-11 (same demand, same lead-time draws)
+part           stockout days static  dynamic  fill rate static  fill dynamic  avg stock static  avg dynamic
+-----------------------------------------------------------------------------------------------------------
+LI-CELL-21700  99                    10       70.6%             97.8%         5995              9126       
+BMS-10S        53                    1        84.8%             99.8%         125               238        
+CTRL-36V       56                    8        84.7%             98.2%         115               249        
+MOT-HUB-250    84                    4        75.2%             98.9%         83                175        
+MOT-MID-500    57                    12       84.2%             96.7%         59                114        
+FRM-CITY       28                    0        92.5%             100.0%        70                151        
+FRM-TRAIL      24                    4        94.1%             99.1%         40                90         
+WHL-SET        2                     0        99.4%             100.0%        128               222        
+static      avg inventory value NT$2,342,433; bikes lost (lower bound) 1,404
+static_peak avg inventory value NT$9,263,995; bikes lost (lower bound) 0
+dynamic     avg inventory value NT$4,449,140; bikes lost (lower bound) 107
+saved docs/evidence/replay_results.json

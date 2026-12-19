@@ -13,6 +13,8 @@
     python -m aerobike.cli kpi                     KPIs per division
     python -m aerobike.cli audit                   show the audit trail
     python -m aerobike.cli demo                    the whole story in one run
+    python -m aerobike.cli watch --interval 60     scheduler: monthly plan + detectors, no typing
+    python -m aerobike.cli replay                  what-if: static vs dynamic ROP over 12 months
 
 AEROBIKE_BACKEND=odoo talks to Odoo 17 over JSON-RPC. AEROBIKE_BACKEND=memory uses
 the in-memory stand-in (simulation; data lives only for one command, so use demo).
@@ -42,7 +44,9 @@ from aerobike.odoo.client import JsonRpcOdoo, OdooLike
 from aerobike.odoo.gateway import OdooGateway
 from aerobike.odoo.memory import InMemoryOdoo
 from aerobike.planning import forecast as fc
+from aerobike.planning import replay
 from aerobike.planning.run import PlanResult, run_planning
+from aerobike import scheduler
 from aerobike.security import identity, odoo_roles
 
 DELAY_PART, DELAY_NEW_DATE, DELAY_NEW_LEAD = "LI-CELL-21700", "2027-01-15 09:00:00", 40
@@ -437,6 +441,73 @@ def cmd_decide(store: Store, settings: Settings, args: argparse.Namespace,
                   role=who.role, auth="odoo-login")
 
 
+def cmd_watch(store: Store, settings: Settings, args: argparse.Namespace) -> list:
+    """Scheduler loop. The Odoo connection is opened lazily and reopened after a failure."""
+    held: dict[str, OdooLike] = {}
+
+    def odoo() -> OdooLike:
+        if "odoo" not in held:
+            held["odoo"] = connect(settings)
+            if settings.backend != "odoo":        # stand-in has no data of its own
+                load(held["odoo"], generate(args.seed))
+        return held["odoo"]
+
+    def guarded(fn: Callable[[OdooLike], Any]) -> Callable[[], Any]:
+        def run() -> Any:
+            try:
+                return fn(odoo())
+            except Exception:
+                held.clear()                      # reconnect on the next tick
+                raise
+        return run
+
+    def report(n: int, r: scheduler.TickResult) -> None:
+        plan = f"plan {r.plan_status}" if r.planned else "plan already done this month"
+        print(f"[tick {n} {datetime.now():%H:%M:%S}] {plan}; supplier events {r.events}"
+              + (f"; ERROR {r.error}" if r.error else ""), flush=True)
+
+    print(f"Scheduler started: every {args.interval:g} s"
+          + (f", {args.cycles} tick(s)" if args.cycles else ", until stopped") + ".", flush=True)
+    return scheduler.watch(
+        store, (lambda: datetime.now()) if args.now else (lambda: args.as_of),
+        guarded(lambda o: cmd_plan(o, store, settings, args)),
+        guarded(lambda o: cmd_events(o, store, settings, args)),
+        args.interval, args.cycles, report=report)
+
+
+def cmd_replay(args: argparse.Namespace) -> dict:
+    """What-if replay of the static and the dynamic reorder rule (no Odoo, no writes)."""
+    models = dict(fc.MODELS)
+    if args.no_prophet:
+        models.pop("prophet")
+    out = replay.compare(generate(args.seed), models)
+    rows = []
+    for code in out["static"]["parts"]:
+        s, d = out["static"]["parts"][code], out["dynamic"]["parts"][code]
+        rows.append({"part": code, "stockout days static": s["stockout_days"],
+                     "dynamic": d["stockout_days"], "fill rate static": f"{s['fill_rate']:.1%}",
+                     "fill dynamic": f"{d['fill_rate']:.1%}", "avg stock static": s["avg_on_hand"],
+                     "avg dynamic": d["avg_on_hand"]})
+    print(f"Replay {out['window'][0]} .. {out['window'][1]} (same demand, same lead-time draws)")
+    print(table(rows, list(rows[0])))
+    for k in ("static", "static_peak", "dynamic"):
+        print(f"{k:11s} avg inventory value NT${out[k]['avg_inventory_value_twd']:,}; bikes lost "
+              f"(lower bound) {out[k]['bikes_lost_lower_bound']:,}")
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as fh:
+            json.dump(out, fh, indent=1)
+        print(f"saved {args.out}")
+    return out
+
+
+def _common(s: argparse.ArgumentParser) -> argparse.ArgumentParser:
+    s.add_argument("--seed", type=int, default=42)
+    s.add_argument("--agent", choices=["gemini", "scripted", "none"], default="gemini")
+    s.add_argument("--no-prophet", action="store_true", help="baselines only (fast)")
+    s.add_argument("--no-ai", action="store_true", help="skip the Gemini explanation")
+    return s
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="aerobike")
     p.add_argument("--as-of", type=datetime.fromisoformat, default=AS_OF,
@@ -444,11 +515,13 @@ def parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in ("seed", "plan", "demo", "events", "supplier-delay", "sales-order", "receive",
                  "bill", "kpi", "cases", "audit"):
-        s = sub.add_parser(name)
-        s.add_argument("--seed", type=int, default=42)
-        s.add_argument("--agent", choices=["gemini", "scripted", "none"], default="gemini")
-        s.add_argument("--no-prophet", action="store_true", help="baselines only (fast)")
-        s.add_argument("--no-ai", action="store_true", help="skip the Gemini explanation")
+        _common(sub.add_parser(name))
+    w = _common(sub.add_parser("watch", help="scheduler: monthly plan + all detectors"))
+    w.add_argument("--interval", type=float, default=60.0, help="seconds between ticks")
+    w.add_argument("--cycles", type=int, default=None, help="stop after N ticks (default: never)")
+    w.add_argument("--now", action="store_true", help="use the clock instead of --as-of")
+    r = _common(sub.add_parser("replay", help="what-if: static vs dynamic reorder rule"))
+    r.add_argument("--out", default=None, help="write the full result as JSON")
     d = sub.add_parser("decide")
     d.add_argument("case_id", type=int)
     d.add_argument("--user", required=True)
@@ -467,7 +540,16 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     args = parser().parse_args(argv)
     settings = load_settings()
+    if args.cmd == "replay":                      # offline what-if: needs neither Odoo nor the store
+        cmd_replay(args)
+        return 0
     store = Store(settings.store_path)
+    if args.cmd == "watch":
+        try:
+            cmd_watch(store, settings, args)
+        except KeyboardInterrupt:
+            print("Scheduler stopped.")
+        return 0
     odoo = connect(settings)
     try:
         if args.cmd == "seed":

@@ -39,11 +39,11 @@ the bot only).
 |---|---|---|---|
 | Monthly planning (`plan`) | 1 per month | 1.65 s warm, 14 Odoo calls; about 9 s cold (Prophet start-up about 3 s) | negligible |
 | AI agent drafts orders | 1 per month, after `plan` | 9.2 s for 10 Gemini tool calls (final report, section 11) | about 10 calls |
-| Event scan (`events`), all divisions | planned every 15 min = 96 per day (manual in the prototype) | 0.47 s, 6 Odoo calls | about 0.007 calls per second |
+| Event scan (`events`), all divisions | every 60 s by the scheduler (`watch`) = 1,440 per day | 0.47 s, 6 Odoo calls | about 0.1 calls per second |
 | Case decisions by people | a few per week; more in May to July | one login + one decision | negligible |
 | Human work in Odoo (orders, receipts, bills) | all working day | *assumption:* one screen per 30 s, about 4 calls per screen | about 0.13 calls per second per active user |
 
-Peak load: 12 active users x 0.13 + the bot is about **1.6 calls per second**.
+Peak load: 12 active users x 0.13 + the bot (0.1) is about **1.7 calls per second**.
 
 ## 3. Capacity and utilisation
 
@@ -67,11 +67,11 @@ Client and server ran on the same laptop, so these are lower bounds.
 | **Assembly line** | 360 bikes per month | 535 (July 2026); 404 on average | **149% peak, 112% average** |
 | Lithium cell supply (one supplier) | lead time about 40 days since Sep 2026 | 21,400 cells in July 2026 (535 x 40) | single source, no spare |
 | Procurement Manager approvals | 1 person | every shortage and budget case | no deputy |
-| Odoo, single process | about 30 to 40 calls per second | about 1.6 calls per second | about 5% |
-| Odoo, 4 workers | about 50 to 95 calls per second | about 1.6 calls per second | 2 to 3% |
+| Odoo, single process | about 30 to 40 calls per second | about 1.7 calls per second | about 5% |
+| Odoo, 4 workers | about 50 to 95 calls per second | about 1.7 calls per second | 2 to 3% |
 | Server memory (Docker limit 7.6 GB) | 7.6 GB | Odoo 268 to 280 MiB + PostgreSQL 81 MiB at idle; 4-worker Odoo 524 MiB | about 5 to 8% |
 | Database storage | any SSD | 57 MB for 3 years | trivial |
-| Planning bot | always on | 0.47 s every 15 min + about 11 s a month | about 0.05% |
+| Planning bot | always on | 0.47 s every 60 s + about 11 s a month | about 0.8% |
 
 Assembly line by month in 2026 (demand / 360):
 
@@ -102,7 +102,7 @@ Assembly line by month in 2026 (demand / 360):
 4. **Odoo in single-process mode (IT, not a bottleneck today).** The Docker setup uses the
    default single process, which Odoo's documentation describes as meant for development. We
    measured it flatten at about 30 to 40 calls per second and refuse logins at 40 simultaneous
-   users. At 12 concurrent users (about 1.6 calls per second) it is not the limit, but
+   users. At 12 concurrent users (about 1.7 calls per second) it is not the limit, but
    production should run multiprocessing.
 5. **External AI (availability, not speed).** The Gemini agent run takes about 9 seconds once a month. The
    risk is an outage or quota limit (defect D9): the agent retries up to 3 times, and if Gemini
@@ -119,7 +119,7 @@ at most; one worker serves about 6 concurrent users; RAM = workers x (0.8 x 150 
 | Odoo | `--workers=4 --max-cron-threads=1` (4 CPU allows up to 9) | measured 1.8 to 2.4x the throughput of single process at 10 to 20 users |
 | Odoo memory | about 1.3 GB (4 workers x 325 MB) + PostgreSQL 1 to 2 GB | Odoo guide formula |
 | Backup | daily `pg_dump` + filestore copy to a second location | one server is a single point of failure |
-| Scheduler | `plan` on the 1st of each month; `events` every 15 min | matches section 2 |
+| Scheduler | `watch` (docker-compose `scheduler`): `plan` once a month, `events` every 60 s | matches section 2 |
 | Network | internet access for the Gemini API only from the backend | AI is called only through the bot |
 | Computers | 13 PCs / laptops, 2 warehouse tablets, 1 line terminal | section 1 |
 

@@ -40,7 +40,7 @@ Third, business events open exception cases. A supplier date change, a large sal
 
 Fourth, people decide. Only the owning manager, logged in to Odoo with their own account, can approve a case.
 
-One note: in the diagram some steps run on a timer. That is our plan for production. In the prototype, we start these steps by command.`,
+The steps with a clock symbol run on their own: a scheduler service runs the monthly plan, and every sixty seconds it checks Odoo for new events. Nobody has to type a command.`,
 
   architecture: `Here is the data design, as a crow's foot ERD.
 
@@ -144,6 +144,14 @@ Case five. We record the short receipt and the supplier bill, and run "events" a
 
 [Switch back to the slides.]`,
 
+  divflow: `With five divisions, the work could become five separate processes, each with its own rules. That would be hard to control.
+
+So we gave every division the same five steps. First, a trigger: a record changes in Odoo, or a new month starts. Second, one fixed rule with a clear threshold. Third, if the rule is broken, the system opens a case with the evidence attached, and the case has exactly one owner. Fourth, that division's manager logs in to Odoo and approves or rejects. Fifth, the result is handed to the next division, which gets its own case.
+
+This example is Procurement. The buyer updates a delivery date. The system checks if stock still covers demand with the longer lead time. If not, it opens a supplier shortage case. The Procurement Manager decides, and an approved emergency order goes on to Finance for the budget and to the Warehouse for the room limit.
+
+Only the rule, the threshold and the approver change between divisions. You can find all five diagrams in Appendix B of our report.`,
+
   results: `Here are our results against the five objectives.
 
 O1: the forecast error is 12.1 and 9.9 percent, under the 25 percent limit.
@@ -152,9 +160,19 @@ O3: from event to case takes 0.19 seconds, and from approval to draft 0.26 secon
 O4: none of the 9 blocked call types reached Odoo, and there were zero unauthorized approvals.
 O5: one run opened 13 cases across all five divisions.
 
-Also, the agent's drafts were complete, with no duplicates after a second run. Shortage detection found both real shortages with no false alarms, but we only had four test scenarios. All 31 access checks passed, and all 143 automated tests pass, with 93 percent code coverage.
+Also, the agent's drafts were complete, with no duplicates after a second run. Shortage detection found both real shortages with no false alarms, but we only had four test scenarios. All 31 access checks passed, and all 160 automated tests pass, with 93 percent code coverage.
 
 We want to be clear: the data is synthetic. So these numbers show that the system works as designed, not how accurate it would be in a real factory.`,
+
+  replay: `In our proposal we promised one more test: to compare the old fixed reorder rule with our dynamic rule. Here is the result.
+
+We replayed every day of the last twelve months twice, with the same demand and the same supplier delays. The orange line is the rule Aerobike uses today. The blue line is our system, which updates the rule every month.
+
+With the old rule, the factory had no lithium cells on ninety-nine days of the year. With our rule, only ten days. That means at least one thousand four hundred bikes could not be built before, and about one hundred now.
+
+Of course, you could also fix the old rule by setting it very high, for the peak season. That never runs out, but it keeps about nine million NT dollars of parts in stock all year. Our rule keeps fifty-two percent less, because it goes down again after the summer.
+
+To be fair: this is a simulation on our synthetic data. It shows the size of the effect, not a promise of real savings.`,
 
   capacity: `Our lecturer also asked us to show capacity, utilisation and the bottleneck. So we measured it.
 
@@ -169,9 +187,9 @@ The next two limits are also business limits. We have only one supplier for lith
 What about the IT? We load-tested our Odoo server. In the default single-process mode it handled about thirty to forty requests per second. With four workers it handled about twice as much. Our twelve users need only about two requests per second, so the server runs at about five percent. For production we recommend one server with four CPUs and eight gigabytes of memory, running Odoo with four workers.`,
   limits: `We also want to be honest about the limits.
 
-The data is synthetic, for one plant and one warehouse, and Odoo's currency was left at US dollars while our numbers are in NT dollars. Events are found when we run the events command; there is no scheduler yet. Production capacity is one number for the whole line. In the demo, the large order, the short receipt and the bill are created by commands that stand in for people. And the scripted demo still takes typed user names, with no two-factor login.
+The data is synthetic, for one plant and one warehouse, and Odoo's currency was left at US dollars while our numbers are in NT dollars. Events are found by a scheduler that checks Odoo every sixty seconds; Odoo does not push them to us yet. Production capacity is one number for the whole line. In the demo, the large order, the short receipt and the bill are created by commands that stand in for people. And the scripted demo still takes typed user names, with no two-factor login.
 
-With more time, we would first use real factory history and add price and promotions to the forecast. Then we would move case approval into an Odoo screen with two-factor login, use Odoo scheduled actions or webhooks instead of polling, plan capacity per work center, move our planning store to PostgreSQL, and add a second cell supplier. That last one is a risk that software alone cannot remove.`,
+In the report we give a nine-month roadmap, and every step has a target. First, a shadow run on real factory history, where the forecast error must stay under twenty percent. Then case approval inside an Odoo screen with two-factor login, so that every decision is made in Odoo, use Odoo scheduled actions or webhooks instead of polling, plan capacity per work center, move our planning store to PostgreSQL, and add a second cell supplier. That last one is a risk that software alone cannot remove.`,
 
   qa: `To sum up: the AI prepares the drafts and explains the cases, formulas calculate every quantity, and people, logged in to Odoo, make every decision.
 

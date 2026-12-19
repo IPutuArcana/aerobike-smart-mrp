@@ -86,6 +86,14 @@ python -m aerobike.cli audit
 `sales-order`, `supplier-delay`, `receive` and `bill` stand in for people typing into Odoo;
 you can also do those steps in the Odoo screens and then run `events`.
 
+**Scheduler (no typing).** `python -m aerobike.cli watch --interval 60` runs the monthly plan once
+per month and every division's detector on each tick; it survives an Odoo outage and reconnects.
+In Docker: `docker compose --profile scheduler up -d scheduler`.
+
+**Static against dynamic rule.** `python -m aerobike.cli replay --out docs/evidence/replay_results.json`
+replays 12 months day by day with the old fixed min / max and with the monthly dynamic rule
+(no Odoo needed; about 2 minutes with Prophet, seconds with `--no-prophet`).
+
 Options: `--agent scripted` runs a fixed BOM walk with the same tools (labelled as a fallback,
 not AI); `--no-prophet` uses the baselines only; `--no-ai` skips the Gemini explanation.
 
